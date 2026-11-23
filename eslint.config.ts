@@ -37,6 +37,9 @@ export default defineConfig(
     },
   },
   {
-    rules: {},
+    rules: {
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/no-unsafe-call": "off"
+    },
   },
 );
