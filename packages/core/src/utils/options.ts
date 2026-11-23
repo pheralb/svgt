@@ -12,12 +12,24 @@ export interface OutputOptions extends CustomizerOptions {
   name?: string;
 }
 
-export interface TransformOptions {
-  /** Use TypeScript. @default true */
-  typescript?: boolean;
+/** Options shared by every framework. */
+export interface BaseTransformOptions {
   /** Component name and customizers. */
   output?: OutputOptions;
 }
+
+/** Options for frameworks that can emit either TypeScript or JavaScript. */
+export interface TransformOptions extends BaseTransformOptions {
+  /** Use TypeScript. @default true */
+  typescript?: boolean;
+}
+
+/** Frameworks whose output does not depend on the `typescript` option. */
+type TypeScriptAgnosticFramework = "angular" | "vue";
+
+/** The options each framework accepts. */
+export type FrameworkOptions<F extends Framework> =
+  F extends TypeScriptAgnosticFramework ? BaseTransformOptions : TransformOptions;
 
 export interface ResolvedOptions {
   name: string;

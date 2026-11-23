@@ -3,10 +3,16 @@ import { printSvg } from "../printer";
 import { toKebabCase } from "../utils/case";
 import { bracedTemplate } from "../utils/template";
 import { escapeTemplateLiteral } from "../utils/escape";
-import { resolveOptions, type TransformOptions } from "../utils/options";
+import { resolveOptions, type BaseTransformOptions } from "../utils/options";
 
-/** Convert an SVG string into an Angular standalone component. */
-export const transform = (svg: string, options?: TransformOptions): string => {
+/**
+ * Convert an SVG string into an Angular standalone component.
+ * Angular components are always TypeScript.
+ */
+export const transform = (
+  svg: string,
+  options?: BaseTransformOptions,
+): string => {
   const { root, name } = resolveOptions(svg, options);
   const printer = bracedTemplate();
   const markup = printSvg(root, {
@@ -31,4 +37,4 @@ export class ${className} {}
 `;
 };
 
-export type { TransformOptions } from "../utils/options";
+export type { BaseTransformOptions as TransformOptions } from "../utils/options";

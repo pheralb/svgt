@@ -1,4 +1,4 @@
-import type { Framework, TransformOptions } from "./utils/options";
+import type { Framework, FrameworkOptions } from "./utils/options";
 
 import { transform as vue } from "./frameworks/vue";
 import { transform as react } from "./frameworks/react";
@@ -7,21 +7,22 @@ import { transform as svelte } from "./frameworks/svelte";
 import { transform as angular } from "./frameworks/angular";
 import { transform as webComponents } from "./frameworks/web-components";
 
-const transformers: Record<
-  Framework,
-  (svg: string, options?: TransformOptions) => string
-> = { react, svelte, vue, angular, astro, "web-components": webComponents };
+const transformers: {
+  [F in Framework]: (svg: string, options?: FrameworkOptions<F>) => string;
+} = { react, svelte, vue, angular, astro, "web-components": webComponents };
 
 /**
  * Transform an SVG string into a component for the given framework.
- * To bundle a single framework, import from `@svgt/core/<framework>` instead.
+ * The `typescript` option is only accepted by frameworks it applies to.
  */
-export const transform = (
+export const transform = <F extends Framework>(
   svg: string,
-  framework: Framework,
-  options?: TransformOptions,
+  framework: F,
+  options?: FrameworkOptions<F>,
 ): string => {
-  const transformer = transformers[framework];
+  const transformer = transformers[framework] as
+    | ((svg: string, options?: FrameworkOptions<F>) => string)
+    | undefined;
   if (!transformer) throw new Error(`[svgt] Unknown framework "${framework}"`);
   return transformer(svg, options);
 };
@@ -29,5 +30,7 @@ export const transform = (
 export type {
   Framework,
   OutputOptions,
+  FrameworkOptions,
   TransformOptions,
+  BaseTransformOptions,
 } from "./utils/options";
