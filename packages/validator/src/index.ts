@@ -1,4 +1,4 @@
-import type { Framework } from "@svgt/core";
+import type { Framework } from "svgt";
 import type { Validation, Validator } from "./utils/shared";
 
 import { validateVue } from "./validate/vue";

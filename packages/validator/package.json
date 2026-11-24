@@ -27,7 +27,7 @@
     "@vue/compiler-sfc": "3.5.46",
     "oxc-parser": "0.159.0",
     "svelte": "catalog:",
-    "@svgt/core": "workspace:*"
+    "svgt": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",
