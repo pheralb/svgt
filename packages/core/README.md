@@ -5,7 +5,7 @@ A zero-dependency library to transform SVG into components for React, Svelte, Vu
 ## Installation
 
 ```bash
-npm i @svgt/core
+npm i svgt
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ npm i @svgt/core
 Import `transform()` and pass it an SVG string and a framework. It returns the component's source code as a string.
 
 ```ts
-import { transform } from "@svgt/core";
+import { transform } from "svgt";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>`;
 
@@ -25,19 +25,82 @@ transform(svg, "react", { output: { name: "ArrowLeft" } });
 The main entry point includes every framework. To bundle only one, import `transform()` from its entry point, which takes no `framework` argument:
 
 ```ts
-import { transform } from "@svgt/core/react";
+import { transform } from "svgt/react";
 
 transform(svg, { output: { name: "ArrowLeft" } });
 ```
 
-| Framework      | `framework` value  | Entry point                 |
-| -------------- | ------------------ | --------------------------- |
-| React          | `"react"`          | `@svgt/core/react`          |
-| Svelte         | `"svelte"`         | `@svgt/core/svelte`         |
-| Vue            | `"vue"`            | `@svgt/core/vue`            |
-| Angular        | `"angular"`        | `@svgt/core/angular`        |
-| Astro          | `"astro"`          | `@svgt/core/astro`          |
-| Web Components | `"web-components"` | `@svgt/core/web-components` |
+| Framework      | `framework` value  | Entry point           |
+| -------------- | ------------------ | --------------------- |
+| React          | `"react"`          | `svgt/react`          |
+| Svelte         | `"svelte"`         | `svgt/svelte`         |
+| Vue            | `"vue"`            | `svgt/vue`            |
+| Angular        | `"angular"`        | `svgt/angular`        |
+| Astro          | `"astro"`          | `svgt/astro`          |
+| Web Components | `"web-components"` | `svgt/web-components` |
+
+### Framework details
+
+`svgt/frameworks` describes each framework without importing any transformer. Use it to build a framework picker or to name the generated file:
+
+```ts
+import {
+  FRAMEWORKS,
+  FRAMEWORK_IDS,
+  fileName,
+  isFramework,
+} from "svgt/frameworks";
+
+FRAMEWORK_IDS; // ["react", "svelte", "vue", "angular", "astro", "web-components"]
+FRAMEWORKS.vue.label; // "Vue"
+FRAMEWORKS.vue.typescriptOption; // false
+
+fileName("react", "arrow-left"); // "ArrowLeft.tsx (tsx)"
+fileName("react", "arrow-left", false); // "ArrowLeft.jsx (jsx)"
+fileName("angular", "ArrowLeft"); // "arrow-left.component.ts"
+```
+
+| Export                                  | Description                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `FRAMEWORK_IDS`                         | Every `framework` value, in display order.                                                                                |
+| `FRAMEWORKS`                            | Each framework's `label`, whether it accepts the `typescript` option (`typescriptOption`) and its `fileName()`.           |
+| `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names. |
+| `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                              |
+
+## CLI
+
+You can use the `svgt` command to convert SVG files. It requires Node.js v20 or later.
+
+- Convert a single SVG file. This writes `ArrowLeft.tsx` to the current folder:
+
+```bash
+npx svgt arrow-left.svg --framework react
+```
+
+- Convert a single SVG file and write it to a folder:
+
+```bash
+npx svgt arrow-left.svg --framework react --out src/components
+```
+
+- Convert every SVG file in a folder, including its subfolders:
+
+```bash
+npx svgt icons/ --framework svelte --out src/lib/icons
+```
+
+| Option                     | Description                                                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `-f`, `--framework <name>` | Required. One of the `framework` values above.                                                           |
+| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                       |
+| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin. |
+| `--js`                     | Output JavaScript instead of TypeScript. Not available for Vue and Angular.                              |
+| `--remove-dimensions`      | Remove `width` and `height` from the root `<svg>`.                                                       |
+| `--force`                  | Overwrite existing files without asking.                                                                 |
+| `-h`, `--help`             | Show the help.                                                                                           |
+| `-v`, `--version`          | Show the version.                                                                                        |
+
+> Files are named after each framework's convention: `ArrowLeft.tsx`, `ArrowLeft.svelte`, `ArrowLeft.vue`, `ArrowLeft.astro`, `arrow-left.component.ts` (Angular) and `arrow-left.ts` (Web Components). If an SVG fails to parse, or two SVGs in different subfolders would write the same file, that SVG is skipped, the others are still written and the command exits with code 1.
 
 ## What each framework outputs
 
@@ -133,7 +196,13 @@ template.innerHTML = `
 `;
 
 export class SvgIcon extends HTMLElement {
-  static observedAttributes = ["width", "height", "fill", "stroke", "stroke-width"];
+  static observedAttributes = [
+    "width",
+    "height",
+    "fill",
+    "stroke",
+    "stroke-width",
+  ];
 
   // ...
 }
