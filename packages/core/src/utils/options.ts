@@ -1,10 +1,12 @@
 import { parseSvg, type SvgElement } from "../parser";
-import { applyCustomizers, type CustomizerOptions } from "../customizer";
+import { applyCustomizers, type CustomizerOptions } from "../customizers";
+
+import type {
+  Framework,
+  TypeScriptAgnosticFramework,
+} from "../frameworks/index";
 
 import { toPascalCase } from "./case";
-
-export type Framework =
-  "react" | "svelte" | "vue" | "angular" | "astro" | "web-components";
 
 /** What the generated component looks like: its name and the customizers. */
 export interface OutputOptions extends CustomizerOptions {
@@ -24,12 +26,11 @@ export interface TransformOptions extends BaseTransformOptions {
   typescript?: boolean;
 }
 
-/** Frameworks whose output does not depend on the `typescript` option. */
-type TypeScriptAgnosticFramework = "angular" | "vue";
-
 /** The options each framework accepts. */
 export type FrameworkOptions<F extends Framework> =
-  F extends TypeScriptAgnosticFramework ? BaseTransformOptions : TransformOptions;
+  F extends TypeScriptAgnosticFramework
+    ? BaseTransformOptions
+    : TransformOptions;
 
 export interface ResolvedOptions {
   name: string;

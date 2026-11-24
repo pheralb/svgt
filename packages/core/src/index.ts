@@ -1,4 +1,5 @@
-import type { Framework, FrameworkOptions } from "./utils/options";
+import type { Framework } from "./frameworks/index";
+import type { FrameworkOptions } from "./utils/options";
 
 import { transform as vue } from "./frameworks/vue";
 import { transform as react } from "./frameworks/react";
@@ -21,14 +22,14 @@ export const transform = <F extends Framework>(
   options?: FrameworkOptions<F>,
 ): string => {
   const transformer = transformers[framework] as
-    | ((svg: string, options?: FrameworkOptions<F>) => string)
-    | undefined;
+    ((svg: string, options?: FrameworkOptions<F>) => string) | undefined;
   if (!transformer) throw new Error(`[svgt] Unknown framework "${framework}"`);
   return transformer(svg, options);
 };
 
+export type { Framework } from "./frameworks/index";
+
 export type {
-  Framework,
   OutputOptions,
   FrameworkOptions,
   TransformOptions,
