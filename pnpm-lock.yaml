@@ -187,7 +187,7 @@ importers:
 
   .:
     dependencies:
-      '@svgt/core':
+      svgt:
         specifier: workspace:*
         version: link:packages/core
     devDependencies:
@@ -257,6 +257,9 @@ importers:
 
   packages/core:
     devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.2
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
@@ -278,9 +281,6 @@ importers:
       '@oxc-parser/binding-wasm32-wasip1':
         specifier: 0.159.0
         version: 0.159.0
-      '@svgt/core':
-        specifier: workspace:*
-        version: link:../core
       '@vue/compiler-sfc':
         specifier: 3.5.46
         version: 3.5.46
@@ -290,6 +290,9 @@ importers:
       svelte:
         specifier: 'catalog:'
         version: 5.59.1(@typescript-eslint/types@8.73.0)
+      svgt:
+        specifier: workspace:*
+        version: link:../core
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

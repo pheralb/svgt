@@ -1,62 +1,74 @@
 {
-	"name": "@svgt/core",
-	"version": "0.1.0",
-	"description": "A zero-dependency library to transform SVG into various component frameworks.",
-	"type": "module",
-	"license": "MIT",
-	"sideEffects": false,
-	"files": [
-		"dist"
-	],
-	"exports": {
-		".": {
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
-		"./react": {
-			"types": "./dist/react.d.ts",
-			"default": "./dist/react.js"
-		},
-		"./svelte": {
-			"types": "./dist/svelte.d.ts",
-			"default": "./dist/svelte.js"
-		},
-		"./vue": {
-			"types": "./dist/vue.d.ts",
-			"default": "./dist/vue.js"
-		},
-		"./angular": {
-			"types": "./dist/angular.d.ts",
-			"default": "./dist/angular.js"
-		},
-		"./astro": {
-			"types": "./dist/astro.d.ts",
-			"default": "./dist/astro.js"
-		},
-		"./web-components": {
-			"types": "./dist/web-components.d.ts",
-			"default": "./dist/web-components.js"
-		},
-		"./package.json": "./package.json"
-	},
-	"scripts": {
-		"build": "tsdown",
-		"dev": "tsdown --watch --no-clean",
-		"check": "tsc --noEmit"
-	},
-	"keywords": [
-		"svg",
-		"react",
-		"svelte",
-		"vue",
-		"angular",
-		"astro",
-		"component",
-		"web-components"
-	],
-	"devDependencies": {
-		"@types/react": "catalog:",
-		"tsdown": "catalog:",
-		"typescript": "catalog:"
-	}
+  "name": "svgt",
+  "version": "0.1.0",
+  "description": "A zero-dependency library to transform SVG into various component frameworks.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "svgt": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./frameworks": {
+      "types": "./dist/frameworks.d.ts",
+      "default": "./dist/frameworks.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "default": "./dist/svelte.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./angular": {
+      "types": "./dist/angular.d.ts",
+      "default": "./dist/angular.js"
+    },
+    "./astro": {
+      "types": "./dist/astro.d.ts",
+      "default": "./dist/astro.js"
+    },
+    "./web-components": {
+      "types": "./dist/web-components.d.ts",
+      "default": "./dist/web-components.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch --no-clean",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "svg",
+    "react",
+    "svelte",
+    "vue",
+    "angular",
+    "astro",
+    "component",
+    "web-components",
+    "cli"
+  ],
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
 }
