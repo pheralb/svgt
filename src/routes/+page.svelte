@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { transform, type Framework } from "@svgt/core";
+  import { transform } from "svgt";
+  import {
+    fileName,
+    FRAMEWORKS,
+    FRAMEWORK_IDS,
+    type Framework,
+  } from "svgt/frameworks";
   import {
     validate,
     type DiagnosticCategory,
@@ -7,16 +13,7 @@
   } from "@svgt/validator";
 
   import { Debounced } from "@/utils/debounced.svelte";
-  import { version as svgtVersion } from "@svgt/core/package.json";
-
-  const FRAMEWORKS: { id: Framework; label: string; extension: string }[] = [
-    { id: "react", label: "React", extension: "tsx" },
-    { id: "svelte", label: "Svelte", extension: "svelte" },
-    { id: "vue", label: "Vue", extension: "vue" },
-    { id: "angular", label: "Angular", extension: "ts" },
-    { id: "astro", label: "Astro", extension: "astro" },
-    { id: "web-components", label: "Web Components", extension: "ts" },
-  ];
+  import { version as svgtVersion } from "svgt/package.json";
 
   const CATEGORY_COLORS: Record<DiagnosticCategory, string> = {
     error: "text-red-600",
@@ -43,7 +40,6 @@
   let removeDimensions = $state(false);
   let copied = $state(false);
 
-  const current = $derived(FRAMEWORKS.find((item) => item.id === framework)!);
   const typing = $derived(
     svgInput !== svg.current || nameInput !== name.current,
   );
@@ -118,16 +114,7 @@
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
   });
 
-  const filename = $derived.by(() => {
-    const base = name.current || "SvgIcon";
-    if (framework === "react" && !typescript) return `${base}.jsx`;
-    if (framework === "web-components" && !typescript) return `${base}.js`;
-    if (framework === "angular") {
-      const kebab = base.replace(/([a-z\d])([A-Z])/g, "$1-$2").toLowerCase();
-      return `${kebab}.component.ts`;
-    }
-    return `${base}.${current.extension}`;
-  });
+  const filename = $derived(fileName(framework, name.current, typescript));
 
   const copy = async () => {
     if (!result.code) return;
@@ -199,19 +186,19 @@
     <section class="flex min-w-0 flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex gap-1" role="tablist">
-          {#each FRAMEWORKS as item (item.id)}
+          {#each FRAMEWORK_IDS as id (id)}
             <button
               role="tab"
-              aria-selected={framework === item.id}
-              onclick={() => (framework = item.id)}
+              aria-selected={framework === id}
+              onclick={() => (framework = id)}
               class={[
                 "rounded-md px-3 py-1 text-sm",
-                framework === item.id
+                framework === id
                   ? "bg-neutral-900 text-white"
                   : "text-neutral-600 hover:bg-neutral-100",
               ]}
             >
-              {item.label}
+              {FRAMEWORKS[id].label}
             </button>
           {/each}
         </div>
@@ -254,9 +241,9 @@
           class="flex flex-wrap gap-x-4 gap-y-1 border-t border-neutral-200 bg-neutral-50 px-3 py-1.5 font-mono text-xs text-neutral-500"
         >
           {#if result.time !== undefined}
-            <span title="Time taken by transform() from @svgt/core">
+            <span title="Time taken by transform() from svgt">
               Converted in {formatTime(result.time)}
-              <span class="opacity-70">· @svgt/core {svgtVersion}</span>
+              <span class="opacity-70">· svgt {svgtVersion}</span>
             </span>
           {/if}
           {#if typing || validation === "checking"}
