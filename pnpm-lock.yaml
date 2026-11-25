@@ -236,9 +236,6 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0))
-      '@twinkleplop/theme-github':
-        specifier: 0.2.5
-        version: 0.2.5
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.2
@@ -1135,9 +1132,6 @@ packages:
 
   '@twinkleplop/svelte@0.1.8':
     resolution: {integrity: sha512-9gJ6QwdcxR8ns2Mg7CRqSHr3eFhUikB2RT9r5moKcx/cZncSOGfyn5erwT80r3SBBb4nzO2qPiaGHhcuAem4Cw==}
-
-  '@twinkleplop/theme-github@0.2.5':
-    resolution: {integrity: sha512-PsLPrRtINLKC+7sRJlwGxqfhBA7V0gVCcRFbJlNW4KzjQpp/kz6vsKForsTqVEG66ZHGTPXnPa8Jae8u1dUFOA==}
 
   '@twinkleplop/toml@0.1.8':
     resolution: {integrity: sha512-wGFytm/RPS9UsjyDfqKWDlJ2pDuCzE3Qz9rdPAVVzF9j3QaWQKYyb91bcWd9GtuWvnhTqhbqQCNB/vKnb6I4dg==}
@@ -2854,10 +2848,6 @@ snapshots:
       '@twinkleplop/core': 0.3.2
       '@twinkleplop/css': 0.1.8
       '@twinkleplop/javascript': 0.1.8
-
-  '@twinkleplop/theme-github@0.2.5':
-    dependencies:
-      '@twinkleplop/core': 0.3.2
 
   '@twinkleplop/toml@0.1.8':
     dependencies:
