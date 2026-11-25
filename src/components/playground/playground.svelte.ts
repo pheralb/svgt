@@ -12,6 +12,11 @@ const INITIAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="
 </svg>`;
 const INITIAL_NAME = "ArrowLeft";
 
+const MAX_FILE_SIZE = 1024 * 1024;
+
+export const isSvgFile = (file: File) =>
+  file.type === "image/svg+xml" || /\.svg$/i.test(file.name);
+
 export const formatTime = (ms: number) =>
   ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`;
 
@@ -77,7 +82,7 @@ export class Playground {
   readonly filename = $derived(
     fileName(this.framework, this.name.current, this.typescript),
   );
-  // Angular templates live in the component file; the rest follow the extension.
+
   readonly outputLang = $derived(
     this.framework === "angular"
       ? "angular-ts"
@@ -86,7 +91,6 @@ export class Playground {
 
   readonly optionsSummary = $derived(
     [
-      fileName("react", this.name.current).replace(/\.tsx$/, ""),
       this.typescriptShown ? "TS" : "JS",
       this.removeDimensions ? "no size" : null,
     ]
@@ -144,6 +148,28 @@ export class Playground {
   setName(value: string) {
     this.nameInput = value;
     this.name.set(value);
+  }
+
+  clear() {
+    this.svgInput = "";
+    this.svg.flush("");
+    this.nameInput = "";
+    this.name.flush("");
+  }
+
+  async loadFile(file: File): Promise<string | null> {
+    if (!isSvgFile(file)) return `"${file.name}" is not an SVG file.`;
+    if (file.size > MAX_FILE_SIZE) return `"${file.name}" is larger than 1 MB.`;
+
+    const svg = await file.text();
+    if (!/<svg[\s>]/i.test(svg)) return `"${file.name}" has no <svg> element.`;
+
+    const name = fileName("react", file.name).replace(/\.tsx$/, "");
+    this.svgInput = svg;
+    this.svg.flush(svg);
+    this.nameInput = name;
+    this.name.flush(name);
+    return null;
   }
 }
 
