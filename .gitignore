@@ -28,6 +28,7 @@ vite.config.ts.timestamp-*
 .agents
 .claude
 skills-lock.json
+AGENTS.md
 
 # Turborepo
 .turbo
