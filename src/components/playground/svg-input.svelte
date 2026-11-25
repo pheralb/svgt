@@ -11,6 +11,7 @@
   import FileUpIcon from "@lucide/svelte/icons/file-up";
 
   import SvgOptions from "@/components/playground/svg-options.svelte";
+  import ImportFromSvgl from "@/components/playground/import-from-svgl.svelte";
   import PanelHeader from "@/components/playground/panel-header.svelte";
   import { getPlayground } from "@/components/playground/playground.svelte";
 
@@ -112,6 +113,7 @@
         </Tooltip.Trigger>
         <Tooltip.Content>Open SVG file</Tooltip.Content>
       </Tooltip.Root>
+      <ImportFromSvgl />
       <Tooltip.Root>
         <Tooltip.Trigger>
           {#snippet render({ props })}

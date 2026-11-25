@@ -164,12 +164,16 @@ export class Playground {
     const svg = await file.text();
     if (!/<svg[\s>]/i.test(svg)) return `"${file.name}" has no <svg> element.`;
 
-    const name = fileName("react", file.name).replace(/\.tsx$/, "");
+    this.loadSvg(svg, file.name);
+    return null;
+  }
+
+  loadSvg(svg: string, source: string) {
+    const name = fileName("react", source).replace(/\.tsx$/, "");
     this.svgInput = svg;
     this.svg.flush(svg);
     this.nameInput = name;
     this.name.flush(name);
-    return null;
   }
 }
 
