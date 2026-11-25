@@ -1,9 +1,20 @@
 import { defineConfig } from "vite";
-
 import { fileURLToPath } from "node:url";
+
+// App Plugins
 import tailwindcss from "@tailwindcss/vite";
 import adapter from "@sveltejs/adapter-auto";
 import { sveltekit } from "@sveltejs/kit/vite";
+
+// Markdown Plugins
+import { mdsvex } from "mdsvex";
+import { toc } from "@mdsvex/plugin-toc";
+import { anchors } from "@mdsvex/plugin-anchors";
+import { code_blocks } from "@mdsvex/plugin-code-blocks";
+import { external_links } from "@mdsvex/plugin-external-links";
+
+// Highlight
+import { highlight } from "./src/utils/highlight.ts";
 
 export default defineConfig({
   resolve: {
@@ -21,6 +32,13 @@ export default defineConfig({
     external: ["@vue/compiler-sfc", "@astrojs/compiler", "oxc-parser"],
   },
   plugins: [
+    mdsvex({
+      extensions: [".svx", ".md"],
+      heading_ids: true,
+      highlight: (code, { lang, inline }) =>
+        inline || !lang ? null : highlight(code, lang),
+      plugins: [code_blocks(), anchors(), toc(), external_links()],
+    }),
     tailwindcss(),
     sveltekit({
       compilerOptions: {
