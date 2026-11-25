@@ -2,7 +2,6 @@
   import { ChevronDown, SlidersHorizontal } from "@lucide/svelte";
 
   import { cn } from "@/utils/cn";
-  import { Input } from "@/components/ui/input";
   import { Label } from "@/components/ui/label";
   import { Switch } from "@/components/ui/switch";
   import * as Collapsible from "@/components/ui/collapsible";
@@ -36,19 +35,6 @@
   </Collapsible.Trigger>
   <Collapsible.Content>
     <div class="flex flex-col gap-1 pr-4 pb-3.5 pl-10">
-      <div class="flex min-h-10 items-center justify-between gap-4">
-        <Label for="component-name" class="font-normal">Component name</Label>
-        <Input
-          id="component-name"
-          value={playground.nameInput}
-          onValueChange={(value: string) => playground.setName(value)}
-          onblur={() => playground.name.flush(playground.nameInput)}
-          placeholder="SvgIcon"
-          spellcheck="false"
-          autocomplete="off"
-          class="w-44 max-w-[55%] font-mono text-[13px]"
-        />
-      </div>
       <div class="flex min-h-10 items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <Label for="remove-dimensions" class="font-normal">
