@@ -1,0 +1,1 @@
+export { default as ExternalLink } from "./external-link.svelte";
