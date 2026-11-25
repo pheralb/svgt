@@ -25,83 +25,55 @@
   }: Props = $props();
 
   const html = $derived(highlight(code, lang));
-  const lines = $derived(code.split("\n").length);
-
-  let scrollTop = $state(0);
-  let scrollLeft = $state(0);
+  const lines = $derived(code.split("\n"));
+  const wrap = "whitespace-pre-wrap wrap-anywhere";
+  const codeInset = $derived(lineNumbers ? "left-12" : "left-4");
 </script>
 
-{#snippet highlighted()}
-  {#if html}
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by the highlighter -->
-    {@html html}
-  {:else}
-    <pre><code>{code}</code></pre>
-  {/if}
-{/snippet}
-
-{#snippet gutter()}
-  {#each { length: lines }, index (index)}
-    <div>{index + 1}</div>
-  {/each}
-{/snippet}
-
-{#if readonly}
-  <div
-    role="region"
-    aria-label={ariaLabel}
-    class={cn(
-      "min-h-0 overflow-auto font-mono text-[13px]/[21px]",
-      "[&_pre]:text-neutral-800 dark:[&_pre]:text-neutral-200",
-      className,
-    )}
-    {...rest}
-  >
-    <div class="flex w-max min-w-full py-3.5">
-      {#if lineNumbers}
-        <div
-          aria-hidden="true"
-          class="w-12 shrink-0 pr-4 text-right text-neutral-400 select-none"
-        >
-          {@render gutter()}
-        </div>
-      {/if}
-      <div class={cn("pr-4", !lineNumbers && "pl-4")}>
-        {@render highlighted()}
-      </div>
+<div
+  role={readonly ? "region" : undefined}
+  aria-label={readonly ? ariaLabel : undefined}
+  class={cn(
+    "min-h-0 overflow-x-hidden overflow-y-auto font-mono text-[13px]/[21px]",
+    "[&_pre]:text-neutral-800 dark:[&_pre]:text-neutral-200",
+    "[&_pre]:wrap-anywhere [&_pre]:whitespace-pre-wrap",
+    className,
+  )}
+  {...rest}
+>
+  <div class="relative min-h-full py-3.5">
+    <div
+      aria-hidden="true"
+      class={cn(
+        "grid select-none",
+        lineNumbers ? "grid-cols-[3rem_1fr]" : "grid-cols-1 pl-4",
+      )}
+    >
+      {#each lines as line, index (index)}
+        {#if lineNumbers}
+          <div class="pr-4 text-right text-neutral-400">{index + 1}</div>
+        {/if}
+        <div class={cn("invisible min-w-0 pr-4", wrap)}>{line || " "}</div>
+      {/each}
     </div>
-  </div>
-{:else}
-  <div
-    class={cn(
-      "relative flex min-h-0 font-mono text-[13px]/[21px]",
-      "[&_pre]:text-neutral-800 dark:[&_pre]:text-neutral-200",
-      className,
-    )}
-    {...rest}
-  >
-    {#if lineNumbers}
-      <div
-        aria-hidden="true"
-        class="w-12 shrink-0 overflow-hidden py-3.5 pr-4 text-right text-neutral-400 select-none"
-      >
-        <div style:transform="translateY({-scrollTop}px)">
-          {@render gutter()}
-        </div>
-      </div>
-    {/if}
-    <div class="relative min-w-0 flex-1">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div
-          class={cn("w-max py-3.5 pr-4", !lineNumbers && "pl-4")}
-          style:transform="translate({-scrollLeft}px, {-scrollTop}px)"
-        >
-          {@render highlighted()}
-        </div>
-      </div>
+
+    <div
+      aria-hidden={readonly ? undefined : "true"}
+      class={cn(
+        "absolute top-3.5 right-4",
+        codeInset,
+        !readonly && "pointer-events-none",
+      )}
+    >
+      {#if html}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by the highlighter -->
+        {@html html}
+      {:else}
+        <pre><code>{code}</code></pre>
+      {/if}
+    </div>
+
+    {#if !readonly}
       <Textarea
         aria-label={ariaLabel}
         value={code}
@@ -109,20 +81,16 @@
           code = value;
           onValueChange?.(value);
         }}
-        onscroll={(event) => {
-          scrollTop = event.currentTarget.scrollTop;
-          scrollLeft = event.currentTarget.scrollLeft;
-        }}
-        wrap="off"
         spellcheck="false"
         autocomplete="off"
         autocapitalize="off"
         class={cn(
-          "absolute inset-0 size-full resize-none overflow-auto bg-transparent py-3.5 pr-4 text-transparent outline-none",
+          "absolute inset-y-0 right-0 resize-none overflow-hidden bg-transparent py-3.5 pr-4 text-transparent outline-none",
           "caret-neutral-800 selection:bg-neutral-400/30 dark:caret-neutral-100",
-          !lineNumbers && "pl-4",
+          wrap,
+          codeInset,
         )}
       />
-    </div>
+    {/if}
   </div>
-{/if}
+</div>
