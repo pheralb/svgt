@@ -30,6 +30,7 @@ export const transform = <F extends Framework>(
 export type { Framework } from "./frameworks/index";
 
 export type {
+  PreTransform,
   OutputOptions,
   FrameworkOptions,
   TransformOptions,

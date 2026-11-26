@@ -14,10 +14,17 @@ export interface OutputOptions extends CustomizerOptions {
   name?: string;
 }
 
+/**
+ * Runs on the SVG string before it's transformed.
+ */
+export type PreTransform = (svg: string) => string;
+
 /** Options shared by every framework. */
 export interface BaseTransformOptions {
   /** Component name and customizers. */
   output?: OutputOptions;
+  /** Runs on the SVG string before it's transformed. */
+  preTransform?: PreTransform;
 }
 
 /** Options for frameworks that can emit either TypeScript or JavaScript. */
@@ -39,12 +46,28 @@ export interface ResolvedOptions {
   root: SvgElement;
 }
 
+const runPreTransform = (svg: string, preTransform?: PreTransform): string => {
+  if (!preTransform) return svg;
+  let result: unknown;
+  try {
+    result = preTransform(svg);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`[svgt] preTransform failed: ${message}`, { cause: error });
+  }
+  if (typeof result !== "string") {
+    const got = result instanceof Promise ? "a Promise" : typeof result;
+    throw new Error(`[svgt] preTransform must return a string, got ${got}`);
+  }
+  return result;
+};
+
 export const resolveOptions = (
   svg: string,
   options: TransformOptions = {},
 ): ResolvedOptions => {
   const { name = "SvgIcon", ...customizerOptions } = options.output ?? {};
-  const root = parseSvg(svg);
+  const root = parseSvg(runPreTransform(svg, options.preTransform));
   applyCustomizers(root, customizerOptions);
   return {
     root,
