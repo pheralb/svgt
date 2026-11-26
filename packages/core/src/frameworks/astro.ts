@@ -1,4 +1,5 @@
 import { printSvg } from "../printer";
+import { hasPropsSpread } from "../customizers/expand-props";
 import { resolveOptions, type TransformOptions } from "../utils/options";
 import { bracedTemplate, RAW_TEXT_ELEMENTS, walk } from "../utils/template";
 
@@ -13,7 +14,7 @@ export const transform = (svg: string, options?: TransformOptions): string => {
     }
   });
 
-  const printer = bracedTemplate(["{...props}"]);
+  const printer = bracedTemplate("{...props}");
   const markup = printSvg(root, {
     ...printer,
     attribute: (attribute, element) =>
@@ -21,6 +22,9 @@ export const transform = (svg: string, options?: TransformOptions): string => {
         ? "is:inline"
         : printer.attribute(attribute, element),
   });
+
+  // Without the spread there are no props to read, so no frontmatter.
+  if (!hasPropsSpread(root)) return `${markup}\n`;
 
   const frontmatter = typescript
     ? `---

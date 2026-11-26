@@ -4,6 +4,7 @@ import type { SvgAttribute } from "../parser";
 import { printSvg } from "../printer";
 import { toCamelCase } from "../utils/case";
 import { RAW_TEXT_ELEMENTS } from "../utils/template";
+import { hasPropsSpread } from "../customizers/expand-props";
 import { resolveOptions, type TransformOptions } from "../utils/options";
 
 type ReactSvgAttribute = keyof SVGProps<SVGSVGElement>;
@@ -68,15 +69,24 @@ export const transform = (svg: string, options?: TransformOptions): string => {
   const markup = printSvg(root, {
     attribute: (attribute) => reactAttribute(attribute, typescript),
     text: reactText,
-    rootExtras: ["{...props}"],
+    spread: "{...props}",
     indent: 1,
   });
 
-  const types = markup.includes(" as CSSProperties}")
-    ? "CSSProperties, SVGProps"
-    : "SVGProps";
-  const header = typescript ? `import type { ${types} } from "react";\n\n` : "";
-  const props = typescript ? "props: SVGProps<SVGSVGElement>" : "props";
+  const spread = hasPropsSpread(root);
+  const types = [
+    markup.includes(" as CSSProperties}") && "CSSProperties",
+    spread && "SVGProps",
+  ].filter(Boolean);
+  const header =
+    typescript && types.length
+      ? `import type { ${types.join(", ")} } from "react";\n\n`
+      : "";
+  const props = !spread
+    ? ""
+    : typescript
+      ? "props: SVGProps<SVGSVGElement>"
+      : "props";
 
   return `${header}const ${name} = (${props}) => (
 ${markup}
