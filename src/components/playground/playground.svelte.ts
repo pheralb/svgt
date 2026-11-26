@@ -1,10 +1,10 @@
-import { transform } from "svgt";
+import { transform, type PreTransform } from "svgt";
 
 import { createContext } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
 
-import { validate, type ToolVersion, type Validation } from "@svgt/validator";
 import { fileName, FRAMEWORKS, type Framework } from "svgt/frameworks";
+import { validate, type ToolVersion, type Validation } from "@svgt/validator";
 
 const INITIAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="m12 19-7-7 7-7" />
@@ -20,6 +20,29 @@ export const isSvgFile = (file: File) =>
 export const formatTime = (ms: number) =>
   ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`;
 
+const toDataUrl = (svg: string) => {
+  const source = /<svg[^>]*\sxmlns=/.test(svg)
+    ? svg
+    : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+};
+
+const loadOptimizer = async (): Promise<PreTransform> => {
+  const { optimize } = await import("svgo/browser");
+  let input: string | undefined;
+  let output = "";
+  return (svg) => {
+    if (svg !== input) {
+      output = optimize(svg, {
+        multipass: true,
+        plugins: ["preset-default"],
+      }).data;
+      input = svg;
+    }
+    return output;
+  };
+};
+
 type Result =
   | { code: string; time: number; error?: undefined }
   | { code?: undefined; time?: undefined; error: string };
@@ -32,10 +55,15 @@ export class Playground {
 
   framework = $state<Framework>("react");
   typescript = $state(true);
-  removeDimensions = $state(false);
+  dimensions = $state(true);
+
+  optimize = $state(false);
+  loadingOptimizer = $state(false);
+  /** Whether the editor shows the optimized SVG. Turning SVGO on shows it. */
+  showOptimized = $state(false);
+  #optimizer = $state.raw<PreTransform | null>(null);
   validation = $state.raw<Validation | null | "checking">(null);
   validationTime = $state<number | null>(null);
-  // The compilers of the last check, kept while the next one runs so the console doesn't flicker.
   tools = $state.raw<ToolVersion[]>([]);
 
   readonly typing = $derived(
@@ -57,8 +85,11 @@ export class Playground {
         typescript: this.typescript,
         output: {
           name: this.name.current,
-          removeDimensions: this.removeDimensions,
+          dimensions: this.dimensions,
         },
+        preTransform: this.optimize
+          ? (this.#optimizer ?? undefined)
+          : undefined,
       });
       return { code, time: performance.now() - start };
     } catch (error) {
@@ -71,14 +102,19 @@ export class Playground {
     this.validation && this.validation !== "checking" ? this.validation : null,
   );
 
-  // `<img>` only renders SVGs that declare the SVG namespace:
-  readonly preview = $derived.by(() => {
-    const svg = this.svg.current;
-    const source = /<svg[^>]*\sxmlns=/.test(svg)
-      ? svg
-      : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
+  readonly optimizedSvg = $derived.by(() => {
+    if (!this.optimize || !this.#optimizer) return null;
+    try {
+      return this.#optimizer(this.svg.current);
+    } catch {
+      return null;
+    }
   });
+
+  readonly preview = $derived(toDataUrl(this.svg.current));
+  readonly optimizedPreview = $derived(
+    this.optimizedSvg === null ? null : toDataUrl(this.optimizedSvg),
+  );
 
   readonly filename = $derived(
     fileName(this.framework, this.name.current, this.typescript),
@@ -131,6 +167,22 @@ export class Playground {
         stale = true;
       };
     });
+  }
+
+  async setOptimize(value: boolean) {
+    if (!value || this.#optimizer) {
+      this.optimize = value;
+      this.showOptimized = value;
+      return;
+    }
+    this.loadingOptimizer = true;
+    try {
+      this.#optimizer = await loadOptimizer();
+      this.optimize = true;
+      this.showOptimized = true;
+    } finally {
+      this.loadingOptimizer = false;
+    }
   }
 
   setSvg(value: string) {

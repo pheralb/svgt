@@ -6,7 +6,7 @@
 </script>
 
 <SwitchOption
-  label="Remove width/height"
-  description="Size the icon with CSS instead"
-  bind:checked={playground.removeDimensions}
+  label="Dimensions"
+  description="Keep width and height on the <svg>"
+  bind:checked={playground.dimensions}
 />

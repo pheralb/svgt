@@ -5,10 +5,10 @@
   const playground = getPlayground();
 
   const description = $derived.by(() => {
-    if (playground.framework === "vue") return "Vue output has no script";
+    if (playground.framework === "vue") return "Vue output has no script.";
     if (playground.framework === "angular")
-      return "Angular is always TypeScript";
-    return "Typed props and imports";
+      return "Angular is always TypeScript.";
+    return "Add types and props.";
   });
 </script>
 

@@ -9,6 +9,7 @@
   import XIcon from "@lucide/svelte/icons/x";
   import EraserIcon from "@lucide/svelte/icons/eraser";
   import FileUpIcon from "@lucide/svelte/icons/file-up";
+  import GitCompareArrowsIcon from "@lucide/svelte/icons/git-compare-arrows";
 
   import ImportFromSvgl from "@/components/playground/import-from-svgl.svelte";
   import PanelHeader from "@/components/playground/panel-header.svelte";
@@ -21,6 +22,13 @@
   let fileInput = $state<HTMLInputElement>();
 
   const dragging = $derived(dragDepth > 0);
+  // Falls back to the original when SVGO is turned off:
+  const showOptimized = $derived(
+    playground.optimize && playground.showOptimized,
+  );
+  const compareLabel = $derived(
+    showOptimized ? "Show original SVG" : "Show optimized SVG",
+  );
 
   const hasFiles = (event: DragEvent) =>
     event.dataTransfer?.types.includes("Files") ?? false;
@@ -96,6 +104,29 @@
           input.value = "";
         }}
       />
+      {#if playground.optimize}
+        <Tooltip.Root>
+          <Tooltip.Trigger>
+            {#snippet render({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Show optimized SVG"
+                aria-pressed={showOptimized}
+                class={cn(
+                  showOptimized &&
+                    "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100",
+                )}
+                onclick={() => (playground.showOptimized = !showOptimized)}
+              >
+                <GitCompareArrowsIcon aria-hidden="true" size={16} />
+              </Button>
+            {/snippet}
+          </Tooltip.Trigger>
+          <Tooltip.Content>{compareLabel}</Tooltip.Content>
+        </Tooltip.Root>
+      {/if}
       <Tooltip.Root>
         <Tooltip.Trigger>
           {#snippet render({ props })}
@@ -166,11 +197,22 @@
         <Tooltip.Content>Component name</Tooltip.Content>
       </Tooltip.Root>
     </div>
-    <img
-      src={playground.preview}
-      alt="Preview"
-      class="size-8 rounded-lg border border-neutral-200 bg-neutral-50 p-1.5"
-    />
+    <div class="flex shrink-0 items-center gap-1.5">
+      <img
+        src={playground.preview}
+        alt="Original preview"
+        title="Original"
+        class="size-8 rounded-lg border border-neutral-200 bg-neutral-50 p-1.5"
+      />
+      {#if playground.optimizedPreview}
+        <img
+          src={playground.optimizedPreview}
+          alt="Optimized preview"
+          title="Optimized with SVGO"
+          class="size-8 rounded-lg border border-neutral-200 bg-neutral-50 p-1.5"
+        />
+      {/if}
+    </div>
   </PanelHeader>
 
   {#if error}
@@ -195,17 +237,26 @@
     </div>
   {/if}
 
-  <CodeBlock
-    aria-label="SVG source"
-    lang="svg"
-    readonly={false}
-    code={playground.svgInput}
-    onValueChange={(value: string) => {
-      error = null;
-      playground.setSvg(value);
-    }}
-    class="min-h-0 flex-1"
-  />
+  {#if showOptimized}
+    <CodeBlock
+      aria-label="Optimized SVG"
+      lang="svg"
+      code={playground.optimizedSvg ?? ""}
+      class="min-h-0 flex-1"
+    />
+  {:else}
+    <CodeBlock
+      aria-label="SVG source"
+      lang="svg"
+      readonly={false}
+      code={playground.svgInput}
+      onValueChange={(value: string) => {
+        error = null;
+        playground.setSvg(value);
+      }}
+      class="min-h-0 flex-1"
+    />
+  {/if}
 
   <div
     aria-hidden="true"
