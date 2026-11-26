@@ -1,4 +1,9 @@
-import { transform, type PreTransform, type SvgProps } from "svgt";
+import {
+  transform,
+  type ExpandProps,
+  type PreTransform,
+  type SvgProps,
+} from "svgt";
 
 import { createContext } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
@@ -63,6 +68,7 @@ export class Playground {
   typescript = $state(true);
   dimensions = $state(true);
   svgProps = $state<SvgPropRow[]>([]);
+  expandProps = $state<ExpandProps>("end");
 
   optimize = $state(false);
   loadingOptimizer = $state(false);
@@ -81,11 +87,17 @@ export class Playground {
     FRAMEWORKS[this.framework].typescriptOption,
   );
 
+  /** Vue, Angular and Web Components don't spread props, so `expandProps` changes nothing there. */
+  readonly expandPropsOption = $derived(
+    this.framework === "react" ||
+      this.framework === "svelte" ||
+      this.framework === "astro",
+  );
+
   readonly typescriptShown = $derived(
     this.typescriptOption ? this.typescript : this.framework === "angular",
   );
 
-  /** Rows without a name are skipped, and an empty value removes the attribute. */
   readonly svgPropsOption: SvgProps = $derived(
     Object.fromEntries(
       this.svgProps
@@ -103,6 +115,7 @@ export class Playground {
           name: this.name.current,
           dimensions: this.dimensions,
           svgProps: this.svgPropsOption,
+          expandProps: this.expandProps,
         },
         preTransform: this.optimize
           ? (this.#optimizer ?? undefined)

@@ -7,6 +7,6 @@
 
 <SwitchOption
   label="Dimensions"
-  description="Keep width and height on the <svg>"
+  description="Keep width and height on the <svg>."
   bind:checked={playground.dimensions}
 />
