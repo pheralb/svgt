@@ -10,7 +10,6 @@
   import EraserIcon from "@lucide/svelte/icons/eraser";
   import FileUpIcon from "@lucide/svelte/icons/file-up";
 
-  import SvgOptions from "@/components/playground/svg-options.svelte";
   import ImportFromSvgl from "@/components/playground/import-from-svgl.svelte";
   import PanelHeader from "@/components/playground/panel-header.svelte";
   import { getPlayground } from "@/components/playground/playground.svelte";
@@ -207,8 +206,6 @@
     }}
     class="min-h-0 flex-1"
   />
-
-  <SvgOptions />
 
   <div
     aria-hidden="true"

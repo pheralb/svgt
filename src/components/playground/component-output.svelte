@@ -4,11 +4,12 @@
   import * as Tabs from "@/components/ui/tabs";
   import { CodeBlock } from "@/components/ui/code-block";
 
+  import Console from "@/components/playground/console.svelte";
   import CopyButton from "@/components/playground/copy-button.svelte";
   import PanelHeader from "@/components/playground/panel-header.svelte";
+  import SvgOutputOptions from "@/components/playground/svg-output-options/svg-output-options.svelte";
   import DownloadFile from "@/components/playground/download-file.svelte";
   import { getPlayground } from "@/components/playground/playground.svelte";
-  import ValidationDetails from "@/components/playground/validation-details.svelte";
 
   const playground = getPlayground();
 </script>
@@ -54,6 +55,7 @@
       {/each}
     </Tabs.List>
     <div class="-mt-1 -mb-px flex min-w-0 items-center gap-1.5 self-stretch">
+      <SvgOutputOptions iconSize={16} />
       <DownloadFile
         iconSize={16}
         value={playground.result.code}
@@ -82,5 +84,5 @@
     </Tabs.Content>
   {/each}
 
-  <ValidationDetails />
+  <Console />
 </Tabs.Root>

@@ -3,7 +3,7 @@ import { transform } from "svgt";
 import { createContext } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
 
-import { validate, type Validation } from "@svgt/validator";
+import { validate, type ToolVersion, type Validation } from "@svgt/validator";
 import { fileName, FRAMEWORKS, type Framework } from "svgt/frameworks";
 
 const INITIAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -33,9 +33,10 @@ export class Playground {
   framework = $state<Framework>("react");
   typescript = $state(true);
   removeDimensions = $state(false);
-
   validation = $state.raw<Validation | null | "checking">(null);
   validationTime = $state<number | null>(null);
+  // The compilers of the last check, kept while the next one runs so the console doesn't flicker.
+  tools = $state.raw<ToolVersion[]>([]);
 
   readonly typing = $derived(
     this.svgInput !== this.svg.current || this.nameInput !== this.name.current,
@@ -89,15 +90,6 @@ export class Playground {
       : this.filename.slice(this.filename.lastIndexOf(".") + 1),
   );
 
-  readonly optionsSummary = $derived(
-    [
-      this.typescriptShown ? "TS" : "JS",
-      this.removeDimensions ? "no size" : null,
-    ]
-      .filter(Boolean)
-      .join(" · "),
-  );
-
   constructor() {
     this.svgInput = INITIAL_SVG;
     this.nameInput = INITIAL_NAME;
@@ -117,6 +109,7 @@ export class Playground {
         .then((value) => {
           if (stale) return;
           this.validation = value;
+          if (value.tools.length) this.tools = value.tools;
           this.validationTime = performance.now() - start;
         })
         .catch((error: unknown) => {
