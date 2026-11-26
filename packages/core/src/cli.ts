@@ -16,7 +16,12 @@ import { logger } from "./logger";
 import { version } from "../package.json";
 import { toPascalCase } from "./utils/case";
 import { isAttributeName } from "./customizers/svg-props";
-import { transform, type SvgProps, type TransformOptions } from "./index";
+import {
+  transform,
+  type ExpandProps,
+  type SvgProps,
+  type TransformOptions,
+} from "./index";
 import {
   FRAMEWORKS,
   FRAMEWORK_IDS,
@@ -41,7 +46,9 @@ Options:
       --no-dimensions      Remove width and height from the root <svg>.
       --svg-prop <a=value> Set an attribute on the root <svg>. Repeatable.
                            Without "=value", removes the attribute.
-      --force              Overwrite existing files without asking.
+      --expand-props <pos> Where to spread the props on the root <svg>:
+                           start, end or none. Defaults to end.
+      --force             Overwrite existing files without asking.
   -h, --help               Show this help.
   -v, --version            Show the version.
 
@@ -62,6 +69,19 @@ const parseSvgProps = (entries: string[]): SvgProps | undefined => {
     props[name] = index === -1 ? null : entry.slice(index + 1);
   }
   return props;
+};
+
+const EXPAND_PROPS: Record<string, ExpandProps> = {
+  start: "start",
+  end: "end",
+  none: false,
+};
+
+const parseExpandProps = (value: string | undefined): ExpandProps => {
+  if (value === undefined) return "end";
+  if (!Object.hasOwn(EXPAND_PROPS, value))
+    logger.fail(`Invalid --expand-props "${value}". Use start, end or none.`);
+  return EXPAND_PROPS[value]!;
 };
 
 const isFramework = (value: string): value is Framework =>
@@ -112,6 +132,7 @@ const main = async (): Promise<void> => {
       js: { type: "boolean", default: false },
       "no-dimensions": { type: "boolean", default: false },
       "svg-prop": { type: "string", multiple: true, default: [] },
+      "expand-props": { type: "string" },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
@@ -137,10 +158,16 @@ const main = async (): Promise<void> => {
   const typescript = !values.js;
 
   const svgProps = parseSvgProps(values["svg-prop"]);
+  const expandProps = parseExpandProps(values["expand-props"]);
 
   const render = (svg: string, name: string): string => {
     const options: TransformOptions = {
-      output: { name, dimensions: !values["no-dimensions"], svgProps },
+      output: {
+        name,
+        dimensions: !values["no-dimensions"],
+        svgProps,
+        expandProps,
+      },
     };
     if (supportsJs) options.typescript = typescript;
     return transform(svg, target, options);

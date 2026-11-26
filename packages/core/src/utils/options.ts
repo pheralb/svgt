@@ -66,9 +66,13 @@ export const resolveOptions = (
   svg: string,
   options: TransformOptions = {},
 ): ResolvedOptions => {
-  const { name = "SvgIcon", ...customizerOptions } = options.output ?? {};
+  const {
+    name = "SvgIcon",
+    expandProps = "end",
+    ...customizerOptions
+  } = options.output ?? {};
   const root = parseSvg(runPreTransform(svg, options.preTransform));
-  applyCustomizers(root, customizerOptions);
+  applyCustomizers(root, { ...customizerOptions, expandProps });
   return {
     root,
     name: toPascalCase(name),
