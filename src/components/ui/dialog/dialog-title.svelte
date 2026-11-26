@@ -9,8 +9,9 @@
 </script>
 
 <DialogTitle
+  data-slot="dialog-title"
   class={cn(
-    "text-[0.95rem] leading-snug font-medium text-balance text-neutral-950 dark:text-neutral-50",
+    "text-base leading-none font-medium text-neutral-950 dark:text-neutral-50",
     className,
   )}
   {...rest}

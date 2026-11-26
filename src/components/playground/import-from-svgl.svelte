@@ -103,8 +103,6 @@
     }
   };
 
-  // Re-created whenever `shown.length` changes, so a sentinel that is still
-  // in view after a page loads (tall screens) triggers the next page too.
   const sentinel = (node: HTMLElement) => {
     void shown.length;
     const observer = new IntersectionObserver(
@@ -148,55 +146,41 @@
   <Dialog.Backdrop />
   <Dialog.Content
     initialFocus="#svgl-search"
-    class="gap-0 overflow-hidden p-0 sm:max-w-xl"
+    class="overflow-hidden sm:max-w-xl"
   >
-    <header
-      class="flex h-12 shrink-0 items-center gap-2 border-b border-neutral-200 pr-3.5 pl-5 dark:border-neutral-800"
-    >
-      <Dialog.Title class="text-[0.8rem]">Import from svgl</Dialog.Title>
-      <div class="ml-auto flex items-center gap-0.5">
-        <Dialog.Close aria-label="Close">
-          {#snippet render({ props })}
-            <Button {...props} variant="ghost" size="icon-sm">
-              <XIcon aria-hidden="true" size={16} />
-            </Button>
-          {/snippet}
-        </Dialog.Close>
-      </div>
-    </header>
-
-    <div class="shrink-0 px-5 pt-4 pb-3">
-      <Dialog.Description class="mb-3">
-        Pick a logo to replace the editor's SVG. The component is named after
-        it.
+    <Dialog.Header class="pr-8">
+      <Dialog.Title>Add a logo</Dialog.Title>
+      <Dialog.Description>
+        It replaces the current SVG and names the component.
       </Dialog.Description>
-      <div class="relative">
-        <SearchIcon
-          aria-hidden="true"
-          size={14}
-          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-neutral-500 dark:text-neutral-400"
-        />
-        <label for="svgl-search" class="sr-only">Search logos</label>
-        <Input
-          id="svgl-search"
-          type="search"
-          value={query}
-          onValueChange={search}
-          placeholder="Search logos…"
-          autocomplete="off"
-          spellcheck="false"
-          enterkeyhint="search"
-          aria-controls="svgl-results"
-          class="pl-8"
-        />
-      </div>
+    </Dialog.Header>
+
+    <div class="relative shrink-0">
+      <SearchIcon
+        aria-hidden="true"
+        size={16}
+        class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-neutral-500 dark:text-neutral-400"
+      />
+      <label for="svgl-search" class="sr-only">Search logos</label>
+      <Input
+        id="svgl-search"
+        type="search"
+        value={query}
+        onValueChange={search}
+        placeholder="Search..."
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        aria-controls="svgl-results"
+        class="pl-8"
+      />
     </div>
 
     {#if importError}
       <div
         role="alert"
         class={cn(
-          "mx-5 mb-3 flex shrink-0 items-center justify-between gap-2 rounded-lg py-1 pr-1 pl-3 text-[0.8rem]",
+          "flex shrink-0 items-center justify-between gap-2 rounded-lg py-1 pr-1 pl-3 text-[0.8rem]",
           "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300",
         )}
       >
@@ -216,7 +200,7 @@
     <div
       bind:this={scroller}
       id="svgl-results"
-      class="h-104 min-h-0 shrink overflow-y-auto overscroll-contain border-t border-neutral-200 px-3 py-3 dark:border-neutral-800"
+      class="-mx-4 h-96 min-h-0 shrink overflow-y-auto overscroll-contain px-4 py-1"
     >
       {#if loadError}
         <div
@@ -226,14 +210,14 @@
           <p>{loadError}</p>
           <Button variant="outline" size="sm" onclick={load}>
             <RefreshCwIcon aria-hidden="true" size={14} />
-            Try again
+            <span>Try again</span>
           </Button>
         </div>
       {:else if !items}
         <ul aria-hidden="true" class="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
           {#each { length: 12 }, index (index)}
             <li
-              class="flex h-24 animate-pulse flex-col items-center justify-center gap-2.5 rounded-lg bg-neutral-100 motion-reduce:animate-none dark:bg-neutral-900"
+              class="h-24 animate-pulse rounded-lg bg-neutral-100 motion-reduce:animate-none dark:bg-white/5"
             ></li>
           {/each}
         </ul>
@@ -256,34 +240,39 @@
                 aria-busy={pending}
                 onclick={() => importSvg(item)}
                 class={cn(
-                  "flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg px-2 outline-none",
-                  "hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-neutral-400/50 dark:hover:bg-neutral-900 dark:focus-visible:ring-neutral-500/50",
-                  pending && "bg-neutral-100 dark:bg-neutral-900",
+                  "group flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg px-2 outline-none",
+                  "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:transition-none",
+                  "hover:bg-neutral-100 dark:hover:bg-white/6",
+                  "focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-inset dark:focus-visible:ring-neutral-500",
+                  pending && "bg-neutral-100 dark:bg-white/6",
                 )}
               >
-                <span class="relative grid size-8 place-items-center">
-                  <img
-                    src={routeFor(item.route, theme)}
-                    alt=""
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                    decoding="async"
-                    draggable="false"
-                    class={cn("size-8 object-contain", pending && "opacity-30")}
-                  />
+                <img
+                  src={routeFor(item.route, theme)}
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  class="size-8 object-contain"
+                />
+                <span
+                  class={cn(
+                    "flex w-full min-w-0 items-center justify-center gap-1.5 text-xs text-neutral-600 group-hover:text-neutral-950 dark:text-neutral-400 dark:group-hover:text-neutral-50",
+                    pending && "text-neutral-950 dark:text-neutral-50",
+                  )}
+                >
                   {#if pending}
                     <LoaderCircleIcon
                       aria-hidden="true"
-                      size={16}
-                      class="absolute animate-spin motion-reduce:animate-none"
+                      size={12}
+                      class="shrink-0 animate-spin motion-reduce:animate-none"
                     />
+                    <span>Adding…</span>
+                  {:else}
+                    <span class="truncate">{item.title}</span>
                   {/if}
-                </span>
-                <span
-                  class="w-full truncate text-center text-xs text-neutral-700 dark:text-neutral-300"
-                >
-                  {item.title}
                 </span>
               </button>
             </li>
@@ -295,10 +284,10 @@
       {/if}
     </div>
 
-    <footer
-      class="flex shrink-0 items-center justify-between gap-2 border-t border-neutral-200 px-5 py-2.5 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+    <Dialog.Footer
+      class="shrink-0 flex-row items-center gap-2 py-3 text-xs text-neutral-600 sm:justify-between dark:text-neutral-400"
     >
-      <p role="status" aria-live="polite">
+      <p role="status" aria-live="polite" class="mr-auto tabular-nums">
         {#if items}
           {results.length}
           {results.length === 1 ? "logo" : "logos"}
@@ -310,6 +299,6 @@
       >
         Powered by svgl
       </ExternalLink>
-    </footer>
+    </Dialog.Footer>
   </Dialog.Content>
 </Dialog.Root>

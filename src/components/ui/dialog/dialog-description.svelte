@@ -9,6 +9,11 @@
 </script>
 
 <DialogDescription
-  class={cn("text-[0.8rem] text-neutral-600 dark:text-neutral-400", className)}
+  data-slot="dialog-description"
+  class={cn(
+    "text-sm text-neutral-600 dark:text-neutral-400",
+    "*:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-neutral-950 dark:*:[a]:hover:text-neutral-50",
+    className,
+  )}
   {...rest}
 />

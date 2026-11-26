@@ -9,9 +9,10 @@
 </script>
 
 <DialogBackdrop
+  data-slot="dialog-overlay"
   class={cn(
-    "fixed inset-0 z-50 bg-neutral-950/20 supports-backdrop-filter:backdrop-blur-xs dark:bg-black/50",
-    "transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0",
+    "fixed inset-0 isolate z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs dark:bg-black/50",
+    "transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0",
     className,
   )}
   {...rest}
