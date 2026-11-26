@@ -89,16 +89,17 @@ npx svgt arrow-left.svg --framework react --out src/components
 npx svgt icons/ --framework svelte --out src/lib/icons
 ```
 
-| Option                     | Description                                                                                              |
-| -------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `-f`, `--framework <name>` | Required. One of the `framework` values above.                                                           |
-| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                       |
-| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin. |
-| `--js`                     | Output JavaScript instead of TypeScript. Not available for Vue and Angular.                              |
-| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                       |
-| `--force`                  | Overwrite existing files without asking.                                                                 |
-| `-h`, `--help`             | Show the help.                                                                                           |
-| `-v`, `--version`          | Show the version.                                                                                        |
+| Option                     | Description                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `-f`, `--framework <name>` | Required. One of the `framework` values above.                                                            |
+| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                        |
+| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin.  |
+| `--js`                     | Output JavaScript instead of TypeScript. Not available for Vue and Angular.                               |
+| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                        |
+| `--svg-prop <name=value>`  | Set an attribute on the root `<svg>`. Repeat it for more attributes. A bare `name` removes the attribute. |
+| `--force`                  | Overwrite existing files without asking.                                                                  |
+| `-h`, `--help`             | Show the help.                                                                                            |
+| `-v`, `--version`          | Show the version.                                                                                         |
 
 > Files are named after each framework's convention: `ArrowLeft.tsx`, `ArrowLeft.svelte`, `ArrowLeft.vue`, `ArrowLeft.astro`, `arrow-left.component.ts` (Angular) and `arrow-left.ts` (Web Components). If an SVG fails to parse, or two SVGs in different subfolders would write the same file, that SVG is skipped, the others are still written and the command exits with code 1.
 
@@ -226,6 +227,7 @@ transform(svg, "react", {
   output: {
     name: "ArrowLeft",
     dimensions: true,
+    svgProps: {},
   },
 });
 ```
@@ -235,6 +237,7 @@ transform(svg, "react", {
 | `typescript`        | `boolean`                 | `true`      | React, Svelte, Astro, Web Components |
 | `output.name`       | `string`                  | `"SvgIcon"` | React, Angular, Web Components       |
 | `output.dimensions` | `boolean`                 | `true`      | All                                  |
+| `output.svgProps`   | `Record<string, string    | null>`      | `{}`                                 | All |
 | `preTransform`      | `(svg: string) => string` | —           | All                                  |
 
 ### TypeScript
@@ -271,6 +274,32 @@ transform(svg, "react", {
 });
 ```
 
+### SVG props
+
+`output.svgProps` adds, replaces or removes attributes of the root `<svg>`. A string sets the attribute, and `null` removes it:
+
+```ts
+transform(svg, "react", {
+  output: {
+    svgProps: {
+      "aria-hidden": "true",
+      "stroke-width": "1.5",
+      class: null,
+    },
+  },
+});
+```
+
+- Use the SVG attribute names, as in the `.svg` file. Each framework prints them with its own syntax, so `stroke-width` becomes `strokeWidth` in React.
+- It runs after `dimensions`, so `{ dimensions: false, svgProps: { width: "1em", height: "1em" } }` replaces the original size with `1em`.
+- The values are static strings. Props passed to the component still override them where the framework spreads them onto the `<svg>`.
+
+From the CLI, repeat `--svg-prop`:
+
+```bash
+npx svgt icon.svg -f react --svg-prop aria-hidden=true --svg-prop class
+```
+
 ### Pre-transform
 
 `preTransform` runs on the SVG string before svgt parses it, and returns the SVG string to transform.
@@ -287,7 +316,7 @@ transform(svg, "react", {
 
 ## Errors
 
-`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string.
+`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string, and when `output.svgProps` has an invalid attribute name (`[svgt] Invalid attribute name in svgProps: "1bad"`).
 
 ## License
 
