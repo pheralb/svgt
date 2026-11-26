@@ -2,14 +2,19 @@ import type { SvgElement } from "../parser";
 import type { Customizer, CustomizerValue } from "./types";
 
 import { dimensions } from "./dimensions";
+import { svgProps, type SvgProps } from "./svg-props";
 
+// Customizers run in this order, so `svgProps` can set a `width` that `dimensions` removed.
 export interface Customizers {
   /** Keep `width` and `height` on the root `<svg>`. @default true */
   dimensions: Customizer<boolean>;
+  /** Add, replace (string) or remove (`null`) attributes of the root `<svg>`. */
+  svgProps: Customizer<SvgProps>;
 }
 
 export const customizers: Customizers = {
   dimensions,
+  svgProps,
 };
 
 export type CustomizerOptions = {
@@ -27,4 +32,5 @@ export const applyCustomizers = (
   }
 };
 
+export type { SvgProps } from "./svg-props";
 export type { Customizer, CustomizerValue } from "./types";

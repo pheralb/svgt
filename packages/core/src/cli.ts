@@ -15,7 +15,8 @@ import {
 import { logger } from "./logger";
 import { version } from "../package.json";
 import { toPascalCase } from "./utils/case";
-import { transform, type TransformOptions } from "./index";
+import { isAttributeName } from "./customizers/svg-props";
+import { transform, type SvgProps, type TransformOptions } from "./index";
 import {
   FRAMEWORKS,
   FRAMEWORK_IDS,
@@ -38,6 +39,8 @@ Options:
                            Defaults to the file name in PascalCase.
       --js                 Output JavaScript instead of TypeScript.
       --no-dimensions      Remove width and height from the root <svg>.
+      --svg-prop <a=value> Set an attribute on the root <svg>. Repeatable.
+                           Without "=value", removes the attribute.
       --force              Overwrite existing files without asking.
   -h, --help               Show this help.
   -v, --version            Show the version.
@@ -45,7 +48,21 @@ Options:
 Examples:
   svgt arrow-left.svg -f react
   svgt icons/ -f svelte -o src/lib/icons
+  svgt icon.svg -f react --svg-prop aria-hidden=true --svg-prop class
 `;
+
+const parseSvgProps = (entries: string[]): SvgProps | undefined => {
+  if (entries.length === 0) return undefined;
+  const props: SvgProps = {};
+  for (const entry of entries) {
+    const index = entry.indexOf("=");
+    const name = (index === -1 ? entry : entry.slice(0, index)).trim();
+    if (!isAttributeName(name))
+      logger.fail(`Invalid --svg-prop "${entry}". Use name=value.`);
+    props[name] = index === -1 ? null : entry.slice(index + 1);
+  }
+  return props;
+};
 
 const isFramework = (value: string): value is Framework =>
   Object.hasOwn(FRAMEWORKS, value);
@@ -94,6 +111,7 @@ const main = async (): Promise<void> => {
       name: { type: "string", short: "n" },
       js: { type: "boolean", default: false },
       "no-dimensions": { type: "boolean", default: false },
+      "svg-prop": { type: "string", multiple: true, default: [] },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
@@ -118,9 +136,11 @@ const main = async (): Promise<void> => {
     logger.fail(`--js has no effect with ${FRAMEWORKS[target].label}.`);
   const typescript = !values.js;
 
+  const svgProps = parseSvgProps(values["svg-prop"]);
+
   const render = (svg: string, name: string): string => {
     const options: TransformOptions = {
-      output: { name, dimensions: !values["no-dimensions"] },
+      output: { name, dimensions: !values["no-dimensions"], svgProps },
     };
     if (supportsJs) options.typescript = typescript;
     return transform(svg, target, options);

@@ -28,6 +28,7 @@ export const transform = <F extends Framework>(
 };
 
 export type { Framework } from "./frameworks/index";
+export type { SvgProps } from "./customizers/index";
 
 export type {
   PreTransform,
