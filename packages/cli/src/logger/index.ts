@@ -1,6 +1,5 @@
-/// <reference types="node" />
-
 import type { Logger } from "./types";
+
 import { createInterface } from "node:readline/promises";
 
 const PREFIX = "[svgt]";
