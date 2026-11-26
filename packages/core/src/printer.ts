@@ -1,12 +1,17 @@
 import type { SvgAttribute, SvgElement, SvgNode } from "./parser";
 
+import { isPropsSpread } from "./customizers/expand-props";
+
 export interface PrinterOptions {
   /** Return the printed attribute (e.g. `fill="red"`), or `null` to drop it. */
   attribute: (attribute: SvgAttribute, element: SvgElement) => string | null;
   /** Escape a text node for the target template syntax. */
   text: (value: string, parent: SvgElement) => string;
-  /** Extra tokens appended to the root `<svg>` (e.g. `{...props}`). */
-  rootExtras?: string[];
+  /**
+   * How the framework spreads the component's props (e.g. `{...props}`).
+   * Printed where `expandProps` placed it; without it, the props aren't spread.
+   */
+  spread?: string;
   /** Base indentation level. */
   indent?: number;
 }
@@ -24,10 +29,12 @@ export const printSvg = (root: SvgElement, options: PrinterOptions): string => {
     if (node.type === "text") return pad + options.text(node.value, parent);
 
     const attributes = node.attributes
-      .map((attribute) => options.attribute(attribute, node))
+      .map((attribute) =>
+        isPropsSpread(attribute)
+          ? (options.spread ?? null)
+          : options.attribute(attribute, node),
+      )
       .filter((value): value is string => value !== null);
-    if (node === root && options.rootExtras)
-      attributes.push(...options.rootExtras);
 
     const inline = attributes.length ? ` ${attributes.join(" ")}` : "";
     const fits = pad.length + node.name.length + inline.length + 3 <= MAX_LINE;

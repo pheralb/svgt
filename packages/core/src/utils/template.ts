@@ -11,15 +11,15 @@ import {
 export const RAW_TEXT_ELEMENTS: Set<string> = new Set(["style", "script"]);
 
 export const bracedTemplate = (
-  rootExtras?: string[],
-): Pick<PrinterOptions, "attribute" | "text" | "rootExtras"> => ({
+  spread?: string,
+): Pick<PrinterOptions, "attribute" | "text" | "spread"> => ({
   attribute: (attribute) =>
     htmlAttribute(attribute, (value) => escapeBraces(escapeAttribute(value))),
   text: (value, parent) =>
     RAW_TEXT_ELEMENTS.has(parent.name)
       ? value
       : escapeBraces(escapeText(value)),
-  rootExtras,
+  spread,
 });
 
 export const walk = (
