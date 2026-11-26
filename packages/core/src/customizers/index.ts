@@ -1,14 +1,15 @@
 import type { SvgElement } from "../parser";
 import type { Customizer, CustomizerValue } from "./types";
 
-import { removeDimensions } from "./remove-dimensions";
+import { dimensions } from "./dimensions";
 
 export interface Customizers {
-  removeDimensions: Customizer<boolean>;
+  /** Keep `width` and `height` on the root `<svg>`. @default true */
+  dimensions: Customizer<boolean>;
 }
 
 export const customizers: Customizers = {
-  removeDimensions,
+  dimensions,
 };
 
 export type CustomizerOptions = {
@@ -21,7 +22,7 @@ export const applyCustomizers = (
 ): void => {
   for (const key of Object.keys(customizers) as (keyof Customizers)[]) {
     const value = options[key];
-    if (value === undefined || value === false) continue;
+    if (value === undefined) continue;
     (customizers[key] as Customizer<typeof value>)(root, value);
   }
 };

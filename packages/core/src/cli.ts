@@ -37,7 +37,7 @@ Options:
   -n, --name <name>        Component name (one input only).
                            Defaults to the file name in PascalCase.
       --js                 Output JavaScript instead of TypeScript.
-      --remove-dimensions  Remove width and height from the root <svg>.
+      --no-dimensions      Remove width and height from the root <svg>.
       --force              Overwrite existing files without asking.
   -h, --help               Show this help.
   -v, --version            Show the version.
@@ -93,7 +93,7 @@ const main = async (): Promise<void> => {
       out: { type: "string", short: "o" },
       name: { type: "string", short: "n" },
       js: { type: "boolean", default: false },
-      "remove-dimensions": { type: "boolean", default: false },
+      "no-dimensions": { type: "boolean", default: false },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
@@ -120,7 +120,7 @@ const main = async (): Promise<void> => {
 
   const render = (svg: string, name: string): string => {
     const options: TransformOptions = {
-      output: { name, removeDimensions: values["remove-dimensions"] },
+      output: { name, dimensions: !values["no-dimensions"] },
     };
     if (supportsJs) options.typescript = typescript;
     return transform(svg, target, options);

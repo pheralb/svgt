@@ -6,7 +6,8 @@
   import * as Tooltip from "@/components/ui/tooltip";
 
   import Typescript from "@/components/playground/svg-output-options/typescript.svelte";
-  import RemoveDimensions from "@/components/playground/svg-output-options/remove-dimensions.svelte";
+  import Optimize from "@/components/playground/svg-output-options/optimize.svelte";
+  import Dimensions from "@/components/playground/svg-output-options/dimensions.svelte";
 
   interface Props {
     iconSize?: number;
@@ -48,8 +49,9 @@
         Changes apply to the output as you make them.
       </Sheet.Description>
 
-      <RemoveDimensions />
       <Typescript />
+      <Dimensions />
+      <Optimize />
     </div>
   </Sheet.Content>
 </Sheet.Root>
