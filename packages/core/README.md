@@ -95,7 +95,7 @@ npx svgt icons/ --framework svelte --out src/lib/icons
 | `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                       |
 | `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin. |
 | `--js`                     | Output JavaScript instead of TypeScript. Not available for Vue and Angular.                              |
-| `--remove-dimensions`      | Remove `width` and `height` from the root `<svg>`.                                                       |
+| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                       |
 | `--force`                  | Overwrite existing files without asking.                                                                 |
 | `-h`, `--help`             | Show the help.                                                                                           |
 | `-v`, `--version`          | Show the version.                                                                                        |
@@ -225,16 +225,17 @@ transform(svg, "react", {
   typescript: true,
   output: {
     name: "ArrowLeft",
-    removeDimensions: false,
+    dimensions: true,
   },
 });
 ```
 
-| Option                    | Type      | Default     | Frameworks                           |
-| ------------------------- | --------- | ----------- | ------------------------------------ |
-| `typescript`              | `boolean` | `true`      | React, Svelte, Astro, Web Components |
-| `output.name`             | `string`  | `"SvgIcon"` | React, Angular, Web Components       |
-| `output.removeDimensions` | `boolean` | `false`     | All                                  |
+| Option              | Type                      | Default     | Frameworks                           |
+| ------------------- | ------------------------- | ----------- | ------------------------------------ |
+| `typescript`        | `boolean`                 | `true`      | React, Svelte, Astro, Web Components |
+| `output.name`       | `string`                  | `"SvgIcon"` | React, Angular, Web Components       |
+| `output.dimensions` | `boolean`                 | `true`      | All                                  |
+| `preTransform`      | `(svg: string) => string` | —           | All                                  |
 
 ### TypeScript
 
@@ -260,19 +261,33 @@ transform(svg, "angular", { output: { name: "ArrowLeft" } });
 
 > Svelte, Vue and Astro ignore it, because those components take their name from the file they're saved in.
 
-### Remove dimensions
+### Dimensions
 
-`output.removeDimensions` removes the `width` and `height` attributes from the root `<svg>`.
+`output.dimensions` keeps the `width` and `height` attributes of the root `<svg>`. Set it to `false` to remove them, so the icon is sized with CSS:
 
 ```ts
 transform(svg, "react", {
-  output: { removeDimensions: true },
+  output: { dimensions: false },
+});
+```
+
+### Pre-transform
+
+`preTransform` runs on the SVG string before svgt parses it, and returns the SVG string to transform.
+
+- Example with [SVGO](https://github.com/svg/svgo):
+
+```ts
+import { optimize } from "svgo";
+
+transform(svg, "react", {
+  preTransform: (svg) => optimize(svg, { multipass: true }).data,
 });
 ```
 
 ## Errors
 
-`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`.
+`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string.
 
 ## License
 
