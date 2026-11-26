@@ -8,10 +8,20 @@ import type {
 
 import { toPascalCase } from "./case";
 
-/** What the generated component looks like: its name and the customizers. */
+/**
+ * How a React or Web Components component is exported:
+ * `"default"` (`export default SvgIcon;`) or `"directly"` (`export const SvgIcon = ...`, `export class SvgIcon ...`).
+ */
+export type ExportType = "default" | "directly";
+
+const EXPORT_TYPES: readonly ExportType[] = ["default", "directly"];
+
+/** What the generated component looks like: its name, export and the customizers. */
 export interface OutputOptions extends CustomizerOptions {
   /** Component name. Converted to PascalCase. @default "SvgIcon" */
   name?: string;
+  /** How the component is exported. Only React and Web Components use it. @default "default" */
+  exportType?: ExportType;
 }
 
 /**
@@ -42,6 +52,7 @@ export type FrameworkOptions<F extends Framework> =
 export interface ResolvedOptions {
   name: string;
   typescript: boolean;
+  exportType: ExportType;
   /** The parsed SVG, with the customizers already applied. */
   root: SvgElement;
 }
@@ -68,14 +79,21 @@ export const resolveOptions = (
 ): ResolvedOptions => {
   const {
     name = "SvgIcon",
+    exportType = "default",
     expandProps = "end",
     ...customizerOptions
   } = options.output ?? {};
+  if (!EXPORT_TYPES.includes(exportType)) {
+    throw new Error(
+      `[svgt] Invalid exportType: ${JSON.stringify(exportType)}. Use "default" or "directly".`,
+    );
+  }
   const root = parseSvg(runPreTransform(svg, options.preTransform));
   applyCustomizers(root, { ...customizerOptions, expandProps });
   return {
     root,
     name: toPascalCase(name),
     typescript: options.typescript ?? true,
+    exportType,
   };
 };

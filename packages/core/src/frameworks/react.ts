@@ -65,7 +65,7 @@ const reactText = (value: string, parent: { name: string }): string =>
 
 /** Convert an SVG string into a React component. */
 export const transform = (svg: string, options?: TransformOptions): string => {
-  const { root, name, typescript } = resolveOptions(svg, options);
+  const { root, name, typescript, exportType } = resolveOptions(svg, options);
   const markup = printSvg(root, {
     attribute: (attribute) => reactAttribute(attribute, typescript),
     text: reactText,
@@ -88,12 +88,14 @@ export const transform = (svg: string, options?: TransformOptions): string => {
       ? "props: SVGProps<SVGSVGElement>"
       : "props";
 
-  return `${header}const ${name} = (${props}) => (
+  const component = `const ${name} = (${props}) => (
 ${markup}
 );
-
-export default ${name};
 `;
+
+  return exportType === "directly"
+    ? `${header}export ${component}`
+    : `${header}${component}\nexport default ${name};\n`;
 };
 
 export type { TransformOptions } from "../utils/options";

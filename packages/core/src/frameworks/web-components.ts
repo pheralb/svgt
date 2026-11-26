@@ -8,7 +8,6 @@ import {
   htmlAttribute,
 } from "../utils/escape";
 
-/** Host attributes forwarded to the inner `<svg>`. */
 const FORWARDED_ATTRIBUTES = [
   "width",
   "height",
@@ -19,7 +18,8 @@ const FORWARDED_ATTRIBUTES = [
 
 /** Convert an SVG string into a native Web Component (Custom Element). */
 export const transform = (svg: string, options?: TransformOptions): string => {
-  const { root, name, typescript } = resolveOptions(svg, options);
+  const { root, name, typescript, exportType } = resolveOptions(svg, options);
+  const directly = exportType === "directly";
   const markup = printSvg(root, {
     attribute: (attribute) => htmlAttribute(attribute),
     text: (value, parent) =>
@@ -27,7 +27,6 @@ export const transform = (svg: string, options?: TransformOptions): string => {
     indent: 1,
   });
 
-  // Custom element names must contain a hyphen.
   const kebab = toKebabCase(name);
   const tag = kebab.includes("-") ? kebab : `svg-${kebab}`;
   const observed = FORWARDED_ATTRIBUTES.map((a) => `"${a}"`).join(", ");
@@ -47,7 +46,7 @@ template.innerHTML = \`
 ${escapeTemplateLiteral(markup)}
 \`;
 
-export class ${name} extends HTMLElement {
+${directly ? "export " : ""}class ${name} extends HTMLElement {
   static observedAttributes = [${observed}];
 
   #svg${ts(": SVGSVGElement")};
@@ -72,7 +71,7 @@ export class ${name} extends HTMLElement {
 if (!customElements.get("${tag}")) {
   customElements.define("${tag}", ${name});
 }
-${types}`;
+${directly ? "" : `\nexport default ${name};\n`}${types}`;
 };
 
 export type { TransformOptions } from "../utils/options";

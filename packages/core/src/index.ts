@@ -31,6 +31,7 @@ export type { Framework } from "./frameworks/index";
 export type { ExpandProps, SvgProps } from "./customizers/index";
 
 export type {
+  ExportType,
   PreTransform,
   OutputOptions,
   FrameworkOptions,

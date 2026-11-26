@@ -19,6 +19,7 @@ import { isAttributeName } from "./customizers/svg-props";
 import {
   transform,
   type ExpandProps,
+  type ExportType,
   type SvgProps,
   type TransformOptions,
 } from "./index";
@@ -48,7 +49,10 @@ Options:
                            Without "=value", removes the attribute.
       --expand-props <pos> Where to spread the props on the root <svg>:
                            start, end or none. Defaults to end.
-      --force             Overwrite existing files without asking.
+      --export-type <type> How to export the component: default or directly
+                           (export const / export class). React and Web
+                           Components only. Defaults to default.
+      --force              Overwrite existing files without asking.
   -h, --help               Show this help.
   -v, --version            Show the version.
 
@@ -82,6 +86,17 @@ const parseExpandProps = (value: string | undefined): ExpandProps => {
   if (!Object.hasOwn(EXPAND_PROPS, value))
     logger.fail(`Invalid --expand-props "${value}". Use start, end or none.`);
   return EXPAND_PROPS[value]!;
+};
+
+const EXPORT_TYPES: readonly string[] = [
+  "default",
+  "directly",
+] satisfies ExportType[];
+
+const parseExportType = (value: string): ExportType => {
+  if (!EXPORT_TYPES.includes(value))
+    logger.fail(`Invalid --export-type "${value}". Use default or directly.`);
+  return value as ExportType;
 };
 
 const isFramework = (value: string): value is Framework =>
@@ -133,6 +148,7 @@ const main = async (): Promise<void> => {
       "no-dimensions": { type: "boolean", default: false },
       "svg-prop": { type: "string", multiple: true, default: [] },
       "expand-props": { type: "string" },
+      "export-type": { type: "string", default: "default" },
       force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
@@ -160,6 +176,16 @@ const main = async (): Promise<void> => {
   const svgProps = parseSvgProps(values["svg-prop"]);
   const expandProps = parseExpandProps(values["expand-props"]);
 
+  const exportType = parseExportType(values["export-type"]);
+  if (
+    exportType === "directly" &&
+    target !== "react" &&
+    target !== "web-components"
+  )
+    logger.fail(
+      `--export-type has no effect with ${FRAMEWORKS[target].label}.`,
+    );
+
   const render = (svg: string, name: string): string => {
     const options: TransformOptions = {
       output: {
@@ -167,6 +193,7 @@ const main = async (): Promise<void> => {
         dimensions: !values["no-dimensions"],
         svgProps,
         expandProps,
+        exportType,
       },
     };
     if (supportsJs) options.typescript = typescript;
