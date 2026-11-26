@@ -1,6 +1,7 @@
 import {
   transform,
   type ExpandProps,
+  type ExportType,
   type PreTransform,
   type SvgProps,
 } from "svgt";
@@ -69,6 +70,7 @@ export class Playground {
   dimensions = $state(true);
   svgProps = $state<SvgPropRow[]>([]);
   expandProps = $state<ExpandProps>("end");
+  exportType = $state<ExportType>("default");
 
   optimize = $state(false);
   loadingOptimizer = $state(false);
@@ -94,6 +96,11 @@ export class Playground {
       this.framework === "astro",
   );
 
+  /** Only React and Web Components have a JavaScript export to choose. */
+  readonly exportTypeOption = $derived(
+    this.framework === "react" || this.framework === "web-components",
+  );
+
   readonly typescriptShown = $derived(
     this.typescriptOption ? this.typescript : this.framework === "angular",
   );
@@ -116,6 +123,7 @@ export class Playground {
           dimensions: this.dimensions,
           svgProps: this.svgPropsOption,
           expandProps: this.expandProps,
+          exportType: this.exportType,
         },
         preTransform: this.optimize
           ? (this.#optimizer ?? undefined)

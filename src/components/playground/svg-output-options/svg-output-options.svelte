@@ -10,6 +10,7 @@
   import Dimensions from "@/components/playground/svg-output-options/dimensions.svelte";
   import SvgProps from "@/components/playground/svg-output-options/svg-props.svelte";
   import ExpandProps from "@/components/playground/svg-output-options/expand-props.svelte";
+  import ExportType from "@/components/playground/svg-output-options/export-type.svelte";
 
   interface Props {
     iconSize?: number;
@@ -55,6 +56,7 @@
       <Dimensions />
       <Optimize />
       <ExpandProps />
+      <ExportType />
       <SvgProps />
     </div>
   </Sheet.Content>
