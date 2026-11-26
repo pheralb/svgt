@@ -8,6 +8,7 @@
   import Typescript from "@/components/playground/svg-output-options/typescript.svelte";
   import Optimize from "@/components/playground/svg-output-options/optimize.svelte";
   import Dimensions from "@/components/playground/svg-output-options/dimensions.svelte";
+  import SvgProps from "@/components/playground/svg-output-options/svg-props.svelte";
 
   interface Props {
     iconSize?: number;
@@ -52,6 +53,7 @@
       <Typescript />
       <Dimensions />
       <Optimize />
+      <SvgProps />
     </div>
   </Sheet.Content>
 </Sheet.Root>

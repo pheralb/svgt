@@ -1,4 +1,4 @@
-import { transform, type PreTransform } from "svgt";
+import { transform, type PreTransform, type SvgProps } from "svgt";
 
 import { createContext } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
@@ -43,6 +43,12 @@ const loadOptimizer = async (): Promise<PreTransform> => {
   };
 };
 
+export interface SvgPropRow {
+  id: number;
+  name: string;
+  value: string;
+}
+
 type Result =
   | { code: string; time: number; error?: undefined }
   | { code?: undefined; time?: undefined; error: string };
@@ -56,6 +62,7 @@ export class Playground {
   framework = $state<Framework>("react");
   typescript = $state(true);
   dimensions = $state(true);
+  svgProps = $state<SvgPropRow[]>([]);
 
   optimize = $state(false);
   loadingOptimizer = $state(false);
@@ -78,6 +85,15 @@ export class Playground {
     this.typescriptOption ? this.typescript : this.framework === "angular",
   );
 
+  /** Rows without a name are skipped, and an empty value removes the attribute. */
+  readonly svgPropsOption: SvgProps = $derived(
+    Object.fromEntries(
+      this.svgProps
+        .filter((row) => row.name.trim())
+        .map((row) => [row.name.trim(), row.value === "" ? null : row.value]),
+    ),
+  );
+
   readonly result: Result = $derived.by(() => {
     const start = performance.now();
     try {
@@ -86,6 +102,7 @@ export class Playground {
         output: {
           name: this.name.current,
           dimensions: this.dimensions,
+          svgProps: this.svgPropsOption,
         },
         preTransform: this.optimize
           ? (this.#optimizer ?? undefined)
@@ -167,6 +184,16 @@ export class Playground {
         stale = true;
       };
     });
+  }
+
+  #nextSvgPropId = 0;
+
+  addSvgProp() {
+    this.svgProps.push({ id: this.#nextSvgPropId++, name: "", value: "" });
+  }
+
+  removeSvgProp(id: number) {
+    this.svgProps = this.svgProps.filter((row) => row.id !== id);
   }
 
   async setOptimize(value: boolean) {
