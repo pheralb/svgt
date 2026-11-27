@@ -23,7 +23,7 @@
     <Toc {headings} />
     {#if docsPage}
       <div
-        class="mt-auto border-t border-neutral-200 pt-3 max-md:mt-6 md:pt-13 dark:border-neutral-800"
+        class="mt-auto border-t border-neutral-200 pt-3 max-md:mt-6 dark:border-neutral-800"
       >
         <MarkdownActions page={docsPage} />
       </div>
