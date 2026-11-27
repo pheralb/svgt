@@ -2,6 +2,7 @@
   import { FRAMEWORKS, FRAMEWORK_IDS, type Framework } from "svgt/frameworks";
 
   import * as Tabs from "@/components/ui/tabs";
+  import * as ScrollArea from "@/components/ui/scroll-area";
   import { CodeBlock } from "@/components/ui/code-block";
 
   import Console from "@/components/playground/console.svelte";
@@ -33,35 +34,46 @@
       "md:items-end md:pt-1 md:pb-0",
     ]}
   >
-    <Tabs.List
-      aria-label="Framework"
-      class={[
-        "h-auto min-w-0 items-center gap-1 rounded-none bg-transparent p-0 dark:bg-transparent",
-        "md:-mb-px md:items-end md:gap-2 md:px-3",
-        "scrollbar-none scroll-fade-x overscroll-x-contain",
-      ]}
-    >
-      {#each FRAMEWORK_IDS as id (id)}
-        <Tabs.Trigger
-          value={id}
-          class={[
-            "relative border border-transparent",
-            "hover:bg-neutral-200/70 dark:hover:bg-neutral-800/50",
-            "data-selected:z-10 data-selected:border-(--tab-border) data-selected:bg-(--tab-bg) data-selected:shadow-none data-selected:hover:bg-(--tab-bg)",
-            "dark:data-selected:bg-(--tab-bg) dark:hover:data-selected:bg-(--tab-bg)",
-            "focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-400",
-            "h-8 rounded-lg px-3",
-            "md:h-10 md:rounded-none md:rounded-t-xl md:border-b-0 md:px-3.5 md:pb-1.25",
-            "md:before:pointer-events-none md:before:absolute md:before:bottom-0 md:before:-left-3 md:before:hidden md:before:size-3 md:data-selected:before:block",
-            "md:before:bg-[radial-gradient(circle_at_0_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
-            "md:after:pointer-events-none md:after:absolute md:after:-right-3 md:after:bottom-0 md:after:hidden md:after:size-3 md:data-selected:after:block",
-            "md:after:bg-[radial-gradient(circle_at_100%_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
-          ]}
-        >
-          {FRAMEWORKS[id].label}
-        </Tabs.Trigger>
-      {/each}
-    </Tabs.List>
+    <ScrollArea.Root type="hover" class="flex min-w-0 md:-mb-px">
+      <ScrollArea.Viewport>
+        {#snippet render({ props })}
+          <Tabs.List
+            {...props}
+            aria-label="Framework"
+            class={[
+              "h-auto min-w-0 items-center gap-1 rounded-none bg-transparent p-0 dark:bg-transparent",
+              "md:items-end md:gap-2 md:px-3",
+              "scrollbar-none scroll-fade-x overscroll-x-contain",
+            ]}
+          >
+            {#each FRAMEWORK_IDS as id (id)}
+              <Tabs.Trigger
+                value={id}
+                class={[
+                  "relative border border-transparent",
+                  "hover:bg-neutral-200/70 dark:hover:bg-neutral-800/50",
+                  "data-selected:z-10 data-selected:border-(--tab-border) data-selected:bg-(--tab-bg) data-selected:shadow-none data-selected:hover:bg-(--tab-bg)",
+                  "dark:data-selected:bg-(--tab-bg) dark:hover:data-selected:bg-(--tab-bg)",
+                  "focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-400",
+                  "h-8 rounded-lg px-3",
+                  "md:h-10 md:rounded-none md:rounded-t-xl md:border-b-0 md:px-3.5 md:pb-1.25",
+                  "md:before:pointer-events-none md:before:absolute md:before:bottom-0 md:before:-left-3 md:before:hidden md:before:size-3 md:data-selected:before:block",
+                  "md:before:bg-[radial-gradient(circle_at_0_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
+                  "md:after:pointer-events-none md:after:absolute md:after:-right-3 md:after:bottom-0 md:after:hidden md:after:size-3 md:data-selected:after:block",
+                  "md:after:bg-[radial-gradient(circle_at_100%_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
+                ]}
+              >
+                {FRAMEWORKS[id].label}
+              </Tabs.Trigger>
+            {/each}
+          </Tabs.List>
+        {/snippet}
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar
+        orientation="horizontal"
+        class="max-md:translate-y-1"
+      />
+    </ScrollArea.Root>
     <div
       class="flex shrink-0 items-center gap-1.5 md:-mt-1 md:-mb-px md:self-stretch"
     >
