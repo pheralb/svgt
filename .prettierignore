@@ -10,3 +10,4 @@ bun.lockb
 
 # Generated
 packages/validator/src/generated/
+src/audio/

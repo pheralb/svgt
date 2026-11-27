@@ -30,6 +30,9 @@ vite.config.ts.timestamp-*
 skills-lock.json
 AGENTS.md
 
+# Audio
+.web-kits
+
 # Turborepo
 .turbo
 
