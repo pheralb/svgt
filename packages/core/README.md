@@ -67,42 +67,6 @@ fileName("angular", "ArrowLeft"); // "arrow-left.component.ts"
 | `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names. |
 | `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                              |
 
-## CLI
-
-You can use the `svgt` command to convert SVG files. It requires Node.js v20 or later.
-
-- Convert a single SVG file. This writes `ArrowLeft.tsx` to the current folder:
-
-```bash
-npx svgt arrow-left.svg --framework react
-```
-
-- Convert a single SVG file and write it to a folder:
-
-```bash
-npx svgt arrow-left.svg --framework react --out src/components
-```
-
-- Convert every SVG file in a folder, including its subfolders:
-
-```bash
-npx svgt icons/ --framework svelte --out src/lib/icons
-```
-
-| Option                     | Description                                                                                               |
-| -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `-f`, `--framework <name>` | Required. One of the `framework` values above.                                                            |
-| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                        |
-| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin.  |
-| `--js`                     | Output JavaScript instead of TypeScript. Not available for Vue and Angular.                               |
-| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                        |
-| `--svg-prop <name=value>`  | Set an attribute on the root `<svg>`. Repeat it for more attributes. A bare `name` removes the attribute. |
-| `--force`                  | Overwrite existing files without asking.                                                                  |
-| `-h`, `--help`             | Show the help.                                                                                            |
-| `-v`, `--version`          | Show the version.                                                                                         |
-
-> Files are named after each framework's convention: `ArrowLeft.tsx`, `ArrowLeft.svelte`, `ArrowLeft.vue`, `ArrowLeft.astro`, `arrow-left.component.ts` (Angular) and `arrow-left.ts` (Web Components). If an SVG fails to parse, or two SVGs in different subfolders would write the same file, that SVG is skipped, the others are still written and the command exits with code 1.
-
 ## What each framework outputs
 
 ### React
@@ -187,7 +151,7 @@ const props = Astro.props;
 
 ### Web Components
 
-A custom element with a shadow root. It forwards `width`, `height`, `fill`, `stroke` and `stroke-width` from the element to the inner `<svg>`, and registers itself unless the tag is already defined. With TypeScript on, it also adds the tag to `HTMLElementTagNameMap`.
+A custom element with a shadow root. It forwards `width`, `height`, `fill`, `stroke` and `stroke-width` from the element to the inner `<svg>`, and registers itself unless the tag is already defined. The class is the default export, or exported directly with [`exportType: "directly"`](#export-type). With TypeScript on, it also adds the tag to `HTMLElementTagNameMap`.
 
 ```ts
 const template = document.createElement("template");
@@ -196,7 +160,7 @@ template.innerHTML = `
   <svg><!-- ... --></svg>
 `;
 
-export class SvgIcon extends HTMLElement {
+class SvgIcon extends HTMLElement {
   static observedAttributes = [
     "width",
     "height",
@@ -211,6 +175,8 @@ export class SvgIcon extends HTMLElement {
 if (!customElements.get("svg-icon")) {
   customElements.define("svg-icon", SvgIcon);
 }
+
+export default SvgIcon;
 ```
 
 ```html
@@ -226,19 +192,23 @@ transform(svg, "react", {
   typescript: true,
   output: {
     name: "ArrowLeft",
+    exportType: "default",
     dimensions: true,
     svgProps: {},
+    expandProps: "end",
   },
 });
 ```
 
-| Option              | Type                      | Default     | Frameworks                           |
-| ------------------- | ------------------------- | ----------- | ------------------------------------ |
-| `typescript`        | `boolean`                 | `true`      | React, Svelte, Astro, Web Components |
-| `output.name`       | `string`                  | `"SvgIcon"` | React, Angular, Web Components       |
-| `output.dimensions` | `boolean`                 | `true`      | All                                  |
-| `output.svgProps`   | `Record<string, string    | null>`      | `{}`                                 | All |
-| `preTransform`      | `(svg: string) => string` | —           | All                                  |
+| Option               | Type                                            | Default     | Frameworks                           |
+| -------------------- | ----------------------------------------------- | ----------- | ------------------------------------ |
+| `typescript`         | `boolean`                                       | `true`      | React, Svelte, Astro, Web Components |
+| `output.name`        | `string`                                        | `"SvgIcon"` | React, Angular, Web Components       |
+| `output.exportType`  | `"default"` or `"directly"`                     | `"default"` | React, Web Components                |
+| `output.dimensions`  | `boolean`                                       | `true`      | All                                  |
+| `output.svgProps`    | `Record<string, string>`, with `null` to remove | `{}`        | All                                  |
+| `output.expandProps` | `"start"`, `"end"` or `false`                   | `"end"`     | React, Svelte, Astro                 |
+| `preTransform`       | `(svg: string) => string`                       | —           | All                                  |
 
 ### TypeScript
 
@@ -263,6 +233,23 @@ transform(svg, "angular", { output: { name: "ArrowLeft" } });
 - **Web Components**: the class is `ArrowLeft` and the tag is `arrow-left`. Custom element names need a hyphen, so a one-word name like `Arrow` gets the tag `svg-arrow`.
 
 > Svelte, Vue and Astro ignore it, because those components take their name from the file they're saved in.
+
+### Export type
+
+`output.exportType` sets how the component is exported, in React and Web Components:
+
+- `"default"` (default): `export default ArrowLeft;` at the end.
+- `"directly"`: on the declaration, as `export const ArrowLeft = (props) => ...` in React and `export class ArrowLeft extends HTMLElement` in Web Components. Import it with `import { ArrowLeft } from "./ArrowLeft"`.
+
+```ts
+transform(svg, "react", {
+  output: { name: "ArrowLeft", exportType: "directly" },
+});
+```
+
+> Svelte, Vue and Astro ignore it, because those components are files. Angular ignores it too: its class is always exported directly.
+
+From [the CLI](../cli/README.md), use `--export-type directly`.
 
 ### Dimensions
 
@@ -297,7 +284,30 @@ transform(svg, "react", {
 From the CLI, repeat `--svg-prop`:
 
 ```bash
-npx svgt icon.svg -f react --svg-prop aria-hidden=true --svg-prop class
+npx @svgt/cli icon.svg -f react --svg-prop aria-hidden=true --svg-prop class
+```
+
+### Expand props
+
+`output.expandProps` sets where the component's props are spread on the root `<svg>`:
+
+- `"end"` (default): after the SVG's attributes, so props passed to the component override them.
+- `"start"`: before them, so the SVG's attributes win.
+- `false`: not spread. The component doesn't declare props at all.
+
+```ts
+transform(svg, "react", {
+  output: { expandProps: "start" },
+});
+```
+
+- It runs after `svgProps`, so with `"end"` props also override the attributes set there.
+- Vue, Angular and Web Components ignore it: Vue passes attributes through on its own, and the others don't spread props.
+
+From the CLI, use `--expand-props`, with `none` for `false`:
+
+```bash
+npx @svgt/cli icon.svg -f react --expand-props start
 ```
 
 ### Pre-transform
@@ -316,7 +326,7 @@ transform(svg, "react", {
 
 ## Errors
 
-`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string, and when `output.svgProps` has an invalid attribute name (`[svgt] Invalid attribute name in svgProps: "1bad"`).
+`transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string, when `output.svgProps` has an invalid attribute name (`[svgt] Invalid attribute name in svgProps: "1bad"`), when `output.exportType` isn't `"default"` or `"directly"`, and when `output.expandProps` isn't `"start"`, `"end"` or `false`.
 
 ## License
 
