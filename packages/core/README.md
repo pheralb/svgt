@@ -51,7 +51,7 @@ import {
   isFramework,
 } from "svgt/frameworks";
 
-FRAMEWORK_IDS; // ["react", "svelte", "vue", "angular", "astro", "web-components"]
+FRAMEWORK_IDS; // ["react", "svelte", "vue", ...]
 FRAMEWORKS.vue.label; // "Vue"
 FRAMEWORKS.vue.typescriptOption; // false
 
