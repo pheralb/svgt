@@ -25,36 +25,46 @@
 >
   <PanelHeader
     class={[
-      "items-end gap-x-2 gap-y-0 pt-1 pb-0 pl-2",
+      "flex-nowrap gap-x-2 gap-y-0 pl-2",
       "bg-neutral-200/50 dark:bg-neutral-900",
       "[--tab-bg:var(--color-neutral-100)] [--tab-border:var(--color-neutral-200)]",
       "dark:[--tab-bg:var(--color-neutral-900)] dark:[--tab-border:var(--color-neutral-800)]",
+      "items-center py-1.5",
+      "md:items-end md:pt-1 md:pb-0",
     ]}
   >
     <Tabs.List
       aria-label="Framework"
-      class="-mb-px h-auto items-end gap-2 rounded-none bg-transparent p-0 px-3 dark:bg-transparent"
+      class={[
+        "h-auto min-w-0 items-center gap-1 rounded-none bg-transparent p-0 dark:bg-transparent",
+        "md:-mb-px md:items-end md:gap-2 md:px-3",
+        "scrollbar-none scroll-fade-x overscroll-x-contain",
+      ]}
     >
       {#each FRAMEWORK_IDS as id (id)}
         <Tabs.Trigger
           value={id}
           class={[
-            "relative h-10 rounded-none rounded-t-xl border border-b-0 border-transparent px-3.5 pb-1.25",
+            "relative border border-transparent",
             "hover:bg-neutral-200/70 dark:hover:bg-neutral-800/50",
             "data-selected:z-10 data-selected:border-(--tab-border) data-selected:bg-(--tab-bg) data-selected:shadow-none data-selected:hover:bg-(--tab-bg)",
             "dark:data-selected:bg-(--tab-bg) dark:hover:data-selected:bg-(--tab-bg)",
             "focus-visible:ring-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-400",
-            "before:pointer-events-none before:absolute before:bottom-0 before:-left-3 before:hidden before:size-3 data-selected:before:block",
-            "before:bg-[radial-gradient(circle_at_0_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
-            "after:pointer-events-none after:absolute after:-right-3 after:bottom-0 after:hidden after:size-3 data-selected:after:block",
-            "after:bg-[radial-gradient(circle_at_100%_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
+            "h-8 rounded-lg px-3",
+            "md:h-10 md:rounded-none md:rounded-t-xl md:border-b-0 md:px-3.5 md:pb-1.25",
+            "md:before:pointer-events-none md:before:absolute md:before:bottom-0 md:before:-left-3 md:before:hidden md:before:size-3 md:data-selected:before:block",
+            "md:before:bg-[radial-gradient(circle_at_0_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
+            "md:after:pointer-events-none md:after:absolute md:after:-right-3 md:after:bottom-0 md:after:hidden md:after:size-3 md:data-selected:after:block",
+            "md:after:bg-[radial-gradient(circle_at_100%_0,transparent_10.75px,var(--tab-border)_11px,var(--tab-border)_11.75px,var(--tab-bg)_12px)]",
           ]}
         >
           {FRAMEWORKS[id].label}
         </Tabs.Trigger>
       {/each}
     </Tabs.List>
-    <div class="-mt-1 -mb-px flex min-w-0 items-center gap-1.5 self-stretch">
+    <div
+      class="flex shrink-0 items-center gap-1.5 md:-mt-1 md:-mb-px md:self-stretch"
+    >
       <SvgOutputOptions iconSize={16} />
       <DownloadFile
         iconSize={16}

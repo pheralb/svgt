@@ -1,6 +1,7 @@
 <script lang="ts">
   import { globals } from "@/globals";
   import { MediaQuery } from "svelte/reactivity";
+  import { cn } from "@/utils/cn";
 
   import {
     Playground,
@@ -17,7 +18,9 @@
 
   setPlayground(new Playground());
 
-  const wide = new MediaQuery("min-width: 64rem", true);
+  const PLAYGROUND_SPLIT =
+    "(width >= 64rem) or ((width >= 40rem) and (height < 30rem))";
+  const wide = new MediaQuery(PLAYGROUND_SPLIT, true);
 
   const cookieStorage: ResizableStorage = {
     getItem: (key) => {
@@ -42,7 +45,7 @@
   autoSaveId="playground"
   storage={cookieStorage}
   orientation={wide.current ? "horizontal" : "vertical"}
-  class="h-full"
+  class={["h-full max-md:short:h-dvh", "split:flex-row! stack:flex-col!"]}
 >
   <Resizable.Panel
     id="playground-input"
@@ -52,7 +55,18 @@
   >
     <SvgInput />
   </Resizable.Panel>
-  <Resizable.Handle aria-label="Resize editors" />
+  <Resizable.Handle
+    aria-label="Resize editors"
+    class="split:h-auto! split:w-px! stack:h-px! stack:w-full!"
+  >
+    <span
+      aria-hidden="true"
+      class={cn(
+        "pointer-events-none absolute top-1/2 left-1/2 hidden h-1 w-10 -translate-1/2 rounded-full",
+        "bg-neutral-300 dark:bg-neutral-700 stack:block",
+      )}
+    ></span>
+  </Resizable.Handle>
   <Resizable.Panel
     id="playground-output"
     defaultSize={data.layout.output}

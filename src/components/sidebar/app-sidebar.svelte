@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { MediaQuery } from "svelte/reactivity";
 
   import { cn } from "@/utils/cn";
   import { globals } from "@/globals";
@@ -36,6 +37,8 @@
 
   const tooltip = Tooltip.createTooltipController<TooltipPayload>();
 
+  const rail = new MediaQuery("min-width: 48rem", true);
+
   const isActive = (href: string) =>
     page.url.pathname === href || page.url.pathname === `${href}/`;
 </script>
@@ -43,20 +46,21 @@
 <nav
   aria-label="Main"
   class={cn(
-    "relative z-10 flex w-15 shrink-0 flex-col items-center gap-1 pb-3",
-    "border-r border-neutral-200 dark:border-neutral-800",
-    "bg-neutral-100 dark:bg-neutral-900",
+    "relative z-10 flex shrink-0 items-center gap-1",
+    "border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900",
+    "order-last justify-between border-t px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]",
+    "md:order-0 md:w-15 md:flex-col md:justify-start md:border-t-0 md:border-r md:px-0 md:pt-0 md:pb-3",
   )}
 >
   <div
-    class="relative mb-2 flex h-12 w-full shrink-0 items-center justify-center"
+    class="relative mb-2 hidden h-12 w-full shrink-0 items-center justify-center md:flex"
   >
     <a href={resolve("/")} aria-label="svgt" class="flex">
       <LogoIconAnimated width={32} height={32} />
     </a>
     <Separator class="absolute inset-x-0 bottom-0 mx-auto w-8" />
   </div>
-  <div class="flex flex-col gap-1.5">
+  <div class="flex gap-1.5 md:flex-col">
     {#each links as link (link.href)}
       {@const active = isActive(link.href)}
       <Tooltip.Trigger
@@ -78,8 +82,8 @@
       </Tooltip.Trigger>
     {/each}
   </div>
-  <div class="mt-auto flex flex-col items-center gap-1">
-    <Separator class="mb-2 w-8" />
+  <div class="flex items-center gap-1 md:mt-auto md:flex-col">
+    <Separator class="mb-2 hidden w-8 md:block" />
     <Tooltip.Trigger
       controller={tooltip}
       payload={{ label: "Sounds" }}
@@ -112,7 +116,10 @@
     </Tooltip.Trigger>
   </div>
   <Tooltip.Root controller={tooltip} type="label">
-    <Tooltip.Content side="right" class="flex items-center gap-1">
+    <Tooltip.Content
+      side={rail.current ? "right" : "top"}
+      class="flex items-center gap-1"
+    >
       {#snippet children(state: TooltipContentState)}
         {@const payload = state.payload as TooltipPayload | undefined}
         {payload?.label}

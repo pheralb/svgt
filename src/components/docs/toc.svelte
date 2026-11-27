@@ -8,9 +8,10 @@
     headings: TocHeading[];
     minDepth?: number;
     maxDepth?: number;
+    onnavigate?: (id: string, event: MouseEvent) => void;
   }
 
-  let { headings, minDepth = 2, maxDepth = 3 }: Props = $props();
+  let { headings, minDepth = 2, maxDepth = 3, onnavigate }: Props = $props();
 
   const listed = $derived(
     headings.filter((h) => h.depth >= minDepth && h.depth <= maxDepth),
@@ -33,7 +34,6 @@
         if (el.getBoundingClientRect().top > OFFSET) break;
         current = headingId;
       }
-      // At the very bottom a short last section never reaches the line
       const scroller = document.querySelector("main");
       if (
         scroller &&
@@ -78,6 +78,7 @@
         <a
           href="#{node.id}"
           aria-current={current ? "location" : undefined}
+          onclick={(event) => onnavigate?.(node.id, event)}
           class={cn(
             "block rounded-md px-2.5 text-neutral-600 dark:text-neutral-400",
             nested ? "py-1" : "py-1.5",
