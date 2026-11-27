@@ -19,6 +19,7 @@
     "fix:format": "prettier --write \"**/*.{ts,js,mjs,json,svelte,md}\" --cache"
   },
   "dependencies": {
+    "@web-kits/audio": "0.2.0",
     "mode-watcher": "1.1.0",
     "motion": "14.14.0",
     "svgt": "workspace:*"
