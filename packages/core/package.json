@@ -8,9 +8,6 @@
   "files": [
     "dist"
   ],
-  "bin": {
-    "svgt": "./dist/cli.js"
-  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -53,22 +50,13 @@
   },
   "keywords": [
     "svg",
-    "react",
-    "svelte",
-    "vue",
-    "angular",
-    "astro",
-    "component",
-    "web-components",
-    "cli"
+    "transform",
+    "frontend"
   ],
   "devDependencies": {
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"
-  },
-  "engines": {
-    "node": ">=20.12"
   }
 }
