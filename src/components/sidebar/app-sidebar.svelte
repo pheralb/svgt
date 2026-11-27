@@ -5,6 +5,7 @@
   import { cn } from "@/utils/cn";
   import { globals } from "@/globals";
   import ModeToggle from "@/components/sidebar/mode-toggle.svelte";
+  import SoundToggle from "@/components/sidebar/sound-toggle.svelte";
 
   import * as Tooltip from "@/components/ui/tooltip";
   import type { TooltipContentState } from "@ui-sdk/svelte/tooltip";
@@ -30,7 +31,7 @@
 
   interface TooltipPayload {
     label: string;
-    external?: boolean; 
+    external?: boolean;
   }
 
   const tooltip = Tooltip.createTooltipController<TooltipPayload>();
@@ -79,6 +80,15 @@
   </div>
   <div class="mt-auto flex flex-col items-center gap-1">
     <Separator class="mb-2 w-8" />
+    <Tooltip.Trigger
+      controller={tooltip}
+      payload={{ label: "Sounds" }}
+      aria-label="Sounds"
+    >
+      {#snippet render({ props })}
+        <SoundToggle {...props} size={iconSize} />
+      {/snippet}
+    </Tooltip.Trigger>
     <Tooltip.Trigger
       controller={tooltip}
       payload={{ label: "Toggle theme" }}

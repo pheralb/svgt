@@ -44,7 +44,7 @@
 </script>
 
 <div class="flex flex-col gap-1">
-  <button type="button" onclick={copy} class={action}>
+  <button type="button" onclick={copy} class={action} data-sound="copy">
     <span class="grid" aria-hidden="true">
       <CopyIcon
         class={cn(
