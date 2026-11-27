@@ -7,6 +7,11 @@
 /* Dark Mode */
 @custom-variant dark (&:is(.dark *));
 
+/* Responsive layout variants */
+@custom-variant short (@media (height < 30rem));
+@custom-variant split (@media (width >= 64rem) or ((width >= 40rem) and (height < 30rem)));
+@custom-variant stack (@media not ((width >= 64rem) or ((width >= 40rem) and (height < 30rem))));
+
 /* Fonts */
 @font-face {
   font-family: "Geist";
@@ -45,9 +50,61 @@
 }
 
 /* Scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: gray transparent;
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: gray transparent;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-fade-x {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 1.5rem;
+  }
+  10%,
+  90% {
+    --fade-start: 1.5rem;
+    --fade-end: 1.5rem;
+  }
+  100% {
+    --fade-start: 1.5rem;
+    --fade-end: 0px;
+  }
+}
+
+@utility scroll-fade-x {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+    animation: scroll-fade-x linear both;
+    animation-timeline: scroll(self inline);
+  }
 }
 
 /* Code highlighting */
