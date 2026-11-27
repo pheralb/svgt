@@ -67,7 +67,7 @@ fileName("angular", "ArrowLeft"); // "arrow-left.component.ts"
 | `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names. |
 | `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                              |
 
-## What each framework outputs
+## Framework outputs
 
 ### React
 
