@@ -3,7 +3,7 @@
   import * as Tooltip from "@/components/ui/tooltip";
 
   import CopyIcon from "@lucide/svelte/icons/copy";
-  import CheckIcon from "@lucide/svelte/icons/check";
+  import CheckCheckIcon from "@lucide/svelte/icons/check-check";
 
   interface Props {
     iconSize?: number;
@@ -33,7 +33,7 @@
         onclick={copy}
       >
         {#if copied}
-          <CheckIcon aria-hidden="true" size={iconSize} />
+          <CheckCheckIcon aria-hidden="true" size={iconSize} />
         {:else}
           <CopyIcon aria-hidden="true" size={iconSize} />
         {/if}
