@@ -2,6 +2,7 @@
 
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@import "./markdown.css";
 
 /* Dark Mode */
 @custom-variant dark (&:is(.dark *));

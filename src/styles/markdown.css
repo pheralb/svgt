@@ -1,0 +1,393 @@
+@layer utilities {
+  .prose :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .prose :is(h2, h3, h4) {
+    position: relative;
+  }
+
+  .code-block {
+    --code-block-line: var(--color-neutral-200);
+    --code-block-surface: var(--color-neutral-50);
+    --code-block-text: var(--color-neutral-800);
+    --code-block-muted: var(--color-neutral-500);
+
+    margin-block: 1.5rem;
+    font-size: 13px;
+    line-height: 21px;
+  }
+
+  .dark .code-block {
+    --code-block-line: --alpha(var(--color-white) / 10%);
+    --code-block-surface: --alpha(var(--color-white) / 2%);
+    --code-block-text: var(--color-neutral-200);
+    --code-block-muted: var(--color-neutral-400);
+  }
+
+  .code-block-title {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--code-block-line);
+    border-bottom: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    color: var(--code-block-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .code-block-body {
+    position: relative;
+  }
+
+  .code-block-body > pre {
+    margin: 0;
+    padding: 0.875rem 3rem 0.875rem 1rem;
+    border: 1px solid var(--code-block-line);
+    border-radius: var(--radius-xl);
+    background-color: var(--code-block-surface) !important;
+    color: var(--code-block-text);
+    font-family: var(--font-mono);
+    /* always wrap: no horizontal scroll */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .code-block-title + .code-block-body > pre {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .code-block-body > pre code {
+    white-space: inherit;
+  }
+
+  .code-block-actions {
+    position: absolute;
+    z-index: 1;
+    top: 0.625rem;
+    right: 0.625rem;
+  }
+
+  @media (hover: hover) {
+    .code-block-actions {
+      opacity: 0;
+      transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .code-block-body:hover > .code-block-actions,
+    .code-block-actions:focus-within,
+    .code-block-actions[data-status] {
+      opacity: 1;
+    }
+  }
+
+  .code-block-caption {
+    margin-top: 0.5rem;
+    color: var(--code-block-muted);
+    font-size: 0.875rem;
+  }
+
+  /* Without scripting the button can not copy */
+  @media (scripting: none) {
+    .code-block-actions {
+      display: none;
+    }
+  }
+
+  .prose {
+    --prose-link-line: var(--color-neutral-300);
+  }
+
+  .dark .prose {
+    --prose-link-line: var(--color-neutral-600);
+  }
+
+  .prose a {
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-color: var(--prose-link-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .prose a:hover {
+    opacity: 0.7;
+  }
+
+  .prose a:focus-visible {
+    border-radius: 0.125rem;
+    outline: 2px solid var(--tw-prose-links);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Blockquotes: a rule on the left and muted text, without prose's
+   * italics and curly quotes.
+   */
+  .prose blockquote {
+    margin-block: 1.5rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--prose-link-line);
+    color: var(--tw-prose-captions);
+    font-style: normal;
+    font-weight: 400;
+    quotes: none;
+  }
+
+  .prose blockquote p:first-of-type::before,
+  .prose blockquote p:last-of-type::after {
+    content: none;
+  }
+
+  .prose blockquote strong {
+    color: var(--tw-prose-body);
+  }
+
+  /* Heading link: no underline, inherits the heading look */
+  .prose :is(h1, h2, h3, h4, h5, h6) > a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+    border-radius: 0.25rem;
+  }
+
+  .prose :is(h1, h2, h3, h4, h5, h6) > a:focus-visible {
+    outline: 2px solid var(--tw-prose-links);
+    outline-offset: 3px;
+  }
+
+  /* "#" in the gutter, shown on hover and keyboard focus */
+  .prose :is(h2, h3, h4) > a::before {
+    content: "#";
+    content: "#" / "";
+    position: absolute;
+    right: 100%;
+    padding-inline-end: 0.3em;
+    color: var(--tw-prose-counters);
+    font-weight: 400;
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .prose :is(h2, h3, h4):hover > a::before {
+      opacity: 1;
+    }
+  }
+
+  .prose :is(h2, h3, h4) > a:focus-visible::before {
+    opacity: 1;
+  }
+
+  /* Separators: same colour as the rest of the app chrome */
+  .prose {
+    --prose-separator: var(--color-neutral-200);
+  }
+
+  .dark .prose {
+    --prose-separator: var(--color-neutral-800);
+  }
+
+  .prose hr {
+    border-color: var(--prose-separator);
+  }
+
+  /*
+   * Inline code: a quiet chip instead of prose's backticks.
+   * Translucent fill and edge, so it reads on any surface (callouts, tables).
+   */
+  .prose {
+    --prose-code-fill: --alpha(var(--color-neutral-950) / 4%);
+    --prose-code-edge: --alpha(var(--color-neutral-950) / 8%);
+    --prose-code-text: var(--color-neutral-800);
+  }
+
+  .dark .prose {
+    --prose-code-fill: --alpha(var(--color-white) / 6%);
+    --prose-code-edge: --alpha(var(--color-white) / 10%);
+    --prose-code-text: var(--color-neutral-200);
+  }
+
+  .prose :not(pre) > code {
+    padding: 0.05em 0.375em 0.2em;
+    border: 0.5px solid var(--prose-code-edge);
+    border-radius: 0.375rem;
+    background-color: var(--prose-code-fill);
+    color: var(--prose-code-text);
+    font-size: 0.795em;
+    font-weight: 400;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :not(pre) > code::before,
+  .prose :not(pre) > code::after {
+    content: none;
+  }
+
+  /* In headings and links it takes the surrounding colour and size */
+  .prose :is(h1, h2, h3, h4, a) code {
+    color: inherit;
+    font-size: 0.9em;
+  }
+
+  .table-frame {
+    margin-block: 1.5rem;
+    border: 1px solid var(--prose-separator);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* scrollbar only on hover; !important outranks the unlayered `*` rule in globals.css */
+    scrollbar-color: transparent transparent !important;
+  }
+
+  .table-scroll:hover {
+    scrollbar-color: var(--color-neutral-300) transparent !important;
+  }
+
+  .dark .table-scroll:hover {
+    scrollbar-color: var(--color-neutral-700) transparent !important;
+  }
+
+  /* Touch has no hover: keep the native overlay scrollbar there */
+  @media (hover: none) {
+    .table-scroll {
+      scrollbar-color: auto !important;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .table-scroll {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        rgb(0 0 0 / 0.36) calc(var(--fade-start) * 5 / 24),
+        rgb(0 0 0 / 0.64) calc(var(--fade-start) * 10 / 24),
+        rgb(0 0 0 / 0.84) calc(var(--fade-start) * 14 / 24),
+        rgb(0 0 0 / 0.96) calc(var(--fade-start) * 19 / 24),
+        black var(--fade-start),
+        black calc(100% - var(--fade-end)),
+        rgb(0 0 0 / 0.96) calc(100% - var(--fade-end) * 19 / 24),
+        rgb(0 0 0 / 0.84) calc(100% - var(--fade-end) * 14 / 24),
+        rgb(0 0 0 / 0.64) calc(100% - var(--fade-end) * 10 / 24),
+        rgb(0 0 0 / 0.36) calc(100% - var(--fade-end) * 5 / 24),
+        transparent
+      );
+      /* no overflow = inactive timeline = both fades stay at 0 */
+      animation: table-scroll-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  .prose .table-scroll > table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875em;
+    line-height: 1.5;
+  }
+
+  /* Short values stay on one line; the last column (descriptions) wraps */
+  .prose .table-scroll :is(th, td code) {
+    white-space: nowrap;
+  }
+
+  .prose .table-scroll td:last-child {
+    min-width: 16rem;
+  }
+
+  .prose thead {
+    border-bottom: 0;
+    background-color: var(--prose-code-fill);
+  }
+
+  .prose thead th {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--prose-separator);
+    color: var(--tw-prose-headings);
+    font-weight: 500;
+    text-align: start;
+    vertical-align: bottom;
+  }
+
+  .prose tbody tr {
+    border-bottom: 0;
+  }
+
+  .prose tbody td {
+    padding: 0.5rem 0.75rem;
+    vertical-align: top;
+  }
+
+  .prose tbody tr + tr td {
+    border-top: 1px solid var(--prose-separator);
+  }
+
+  /* Prose drops the outer padding; the frame needs it back */
+  .prose :is(thead th, tbody td):first-child {
+    padding-inline-start: 0.75rem;
+  }
+
+  .prose :is(thead th, tbody td):last-child {
+    padding-inline-end: 0.75rem;
+  }
+
+  /* h2: full-width rule underneath */
+  .prose h2 {
+    padding-bottom: 0.3em;
+    border-bottom: 0.5px solid var(--prose-separator);
+  }
+
+  /* h3 / h4: rule that runs from the title to the edge */
+  .prose :is(h3, h4) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .prose :is(h3, h4)::after {
+    content: "";
+    flex: 1 1 0;
+    min-width: 2rem;
+    height: 1px;
+    background-color: var(--prose-separator);
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes table-scroll-fade {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 24px;
+  }
+  10% {
+    --fade-start: 24px;
+  }
+  90% {
+    --fade-end: 24px;
+  }
+  100% {
+    --fade-start: 24px;
+    --fade-end: 0px;
+  }
+}

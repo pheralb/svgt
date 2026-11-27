@@ -14,21 +14,23 @@
   import ExternalLink from "@/components/ui/external-link/external-link.svelte";
 
   import CodeIcon from "@lucide/svelte/icons/code";
-  import FileTextIcon from "@lucide/svelte/icons/file-text";
+  import BookOpenIcon from "@lucide/svelte/icons/book-open";
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
+  import SquareTerminalIcon from "@lucide/svelte/icons/square-terminal";
   import GithubIcon from "@/components/svgs/github-icon.svelte";
   import LogoIconAnimated from "@/components/svgs/logo-bg.svelte";
 
   const links = [
     { href: resolve("/"), label: "Playground", icon: CodeIcon },
-    { href: resolve("/docs"), label: "Docs", icon: FileTextIcon },
+    { href: resolve("/docs"), label: "Library", icon: BookOpenIcon },
+    { href: resolve("/docs/cli"), label: "CLI", icon: SquareTerminalIcon },
   ];
 
   const iconSize = 18;
 
   interface TooltipPayload {
     label: string;
-    external?: boolean;
+    external?: boolean; 
   }
 
   const tooltip = Tooltip.createTooltipController<TooltipPayload>();
@@ -53,26 +55,28 @@
     </a>
     <Separator class="absolute inset-x-0 bottom-0 mx-auto w-8" />
   </div>
-  {#each links as link (link.href)}
-    {@const active = isActive(link.href)}
-    <Tooltip.Trigger
-      controller={tooltip}
-      payload={{ label: link.label }}
-      aria-label={link.label}
-      aria-current={active ? "page" : undefined}
-      class={cn(
-        buttonVariants({ variant: "ghost", size: "icon" }),
-        active &&
-          "bg-neutral-200 text-neutral-950 dark:bg-neutral-800 dark:text-neutral-50",
-      )}
-    >
-      {#snippet render({ props })}
-        <a {...props} href={link.href}>
-          <link.icon size={iconSize} aria-hidden="true" />
-        </a>
-      {/snippet}
-    </Tooltip.Trigger>
-  {/each}
+  <div class="flex flex-col gap-1.5">
+    {#each links as link (link.href)}
+      {@const active = isActive(link.href)}
+      <Tooltip.Trigger
+        controller={tooltip}
+        payload={{ label: link.label }}
+        aria-label={link.label}
+        aria-current={active ? "page" : undefined}
+        class={cn(
+          buttonVariants({ variant: "ghost", size: "icon" }),
+          active &&
+            "bg-neutral-200 text-neutral-950 dark:bg-neutral-800 dark:text-neutral-50",
+        )}
+      >
+        {#snippet render({ props })}
+          <a {...props} href={link.href}>
+            <link.icon size={iconSize} aria-hidden="true" />
+          </a>
+        {/snippet}
+      </Tooltip.Trigger>
+    {/each}
+  </div>
   <div class="mt-auto flex flex-col items-center gap-1">
     <Separator class="mb-2 w-8" />
     <Tooltip.Trigger
