@@ -10,6 +10,7 @@
     title: string;
     icon: Component<{ class?: string; "aria-hidden"?: "true" }>;
     summary?: Snippet;
+    defaultOpen?: boolean;
     children: Snippet;
     class?: string;
   }
@@ -18,13 +19,14 @@
     title,
     icon: Icon,
     summary,
+    defaultOpen = false,
     children,
     class: className,
   }: Props = $props();
 </script>
 
 <Collapsible.Root
-  defaultOpen
+  {defaultOpen}
   class={cn(
     "bg-neutral-200/20 dark:bg-neutral-800/20",
     "shrink-0 border-t border-neutral-200 dark:border-neutral-800",

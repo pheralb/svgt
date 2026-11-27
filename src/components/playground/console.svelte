@@ -1,7 +1,5 @@
 <script lang="ts">
   import type { DiagnosticCategory } from "@svgt/validator";
-
-  import { FRAMEWORKS } from "svgt/frameworks";
   import { version as svgtVersion } from "svgt/package.json";
 
   import CircleIcon from "@lucide/svelte/icons/circle";
@@ -110,9 +108,7 @@
       {/each}
     </ul>
   {:else if status === "valid"}
-    <p class="text-neutral-500 dark:text-neutral-400">
-      No problems found by the {FRAMEWORKS[playground.framework].label} compiler.
-    </p>
+    <p class="text-neutral-500 dark:text-neutral-400">No problems found.</p>
   {:else}
     <p class="text-neutral-500 dark:text-neutral-400">
       The output is checked as you type.
