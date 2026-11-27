@@ -3,7 +3,11 @@
 
   import { Drawer } from "@ui-sdk/svelte/drawer";
 
-  let { side = "right", ...rest }: ComponentProps<typeof Drawer> = $props();
+  let {
+    side = "right",
+    open = $bindable(),
+    ...rest
+  }: ComponentProps<typeof Drawer> = $props();
 </script>
 
-<Drawer {side} {...rest} />
+<Drawer {side} bind:open {...rest} />
