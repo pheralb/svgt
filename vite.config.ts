@@ -37,7 +37,13 @@ export default defineConfig({
       heading_ids: true,
       highlight: (code, { lang, inline }) =>
         inline || !lang ? null : highlight(code, lang),
-      plugins: [code_blocks(), anchors(), toc(), external_links()],
+      plugins: [
+        code_blocks({ css: false }),
+        anchors(),
+        toc(),
+        external_links(),
+      ],
+      components: ["./src/components/docs/markdown.ts"],
     }),
     tailwindcss(),
     sveltekit({
