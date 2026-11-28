@@ -53,7 +53,7 @@
       aria-describedby="{id}-hint"
       class="w-24 shrink-0"
     />
-    <Select.Content>
+    <Select.Content align="end">
       {#each OPTIONS as option (option.value)}
         <Select.Item value={option.value}>{option.label}</Select.Item>
       {/each}
