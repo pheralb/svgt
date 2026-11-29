@@ -2,6 +2,8 @@
   import { globals } from "@/globals";
   import { MediaQuery } from "svelte/reactivity";
   import { cn } from "@/utils/cn";
+  import { untrack } from "svelte";
+  import { cookieStorage } from "@/utils/storage";
 
   import {
     Playground,
@@ -12,28 +14,14 @@
   import ComponentOutput from "@/components/playground/component-output.svelte";
 
   import type { PageProps } from "./$types";
-  import type { ResizableStorage } from "@ui-sdk/svelte/resizable";
 
   let { data }: PageProps = $props();
 
-  setPlayground(new Playground());
+  setPlayground(new Playground(untrack(() => data.playground)));
 
   const PLAYGROUND_SPLIT =
     "(width >= 64rem) or ((width >= 40rem) and (height < 30rem))";
   const wide = new MediaQuery(PLAYGROUND_SPLIT, true);
-
-  const cookieStorage: ResizableStorage = {
-    getItem: (key) => {
-      const value = document.cookie
-        .split("; ")
-        .find((entry) => entry.startsWith(`${key}=`))
-        ?.slice(key.length + 1);
-      return value === undefined ? null : decodeURIComponent(value);
-    },
-    setItem: (key, value) => {
-      document.cookie = `${key}=${encodeURIComponent(value)}; path=/; max-age=31536000; samesite=lax`;
-    },
-  };
 </script>
 
 <svelte:head>

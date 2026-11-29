@@ -6,8 +6,14 @@ import {
   type SvgProps,
 } from "@svgt/core";
 
-import { createContext } from "svelte";
+import { createContext, untrack } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
+import {
+  playgroundSettings,
+  playgroundSvg,
+  type PlaygroundSettings,
+  type PlaygroundState,
+} from "@/components/playground/persisted";
 
 import { fileName, FRAMEWORKS, type Framework } from "@svgt/core/frameworks";
 import { validate, type ToolVersion, type Validation } from "@svgt/validator";
@@ -67,7 +73,6 @@ export class Playground {
 
   optimize = $state(false);
   loadingOptimizer = $state(false);
-  /** Whether the editor shows the optimized SVG. Turning SVGO on shows it. */
   showOptimized = $state(false);
   #optimizer = $state.raw<PreTransform | null>(null);
   validation = $state.raw<Validation | null | "checking">(null);
@@ -82,14 +87,12 @@ export class Playground {
     FRAMEWORKS[this.framework].typescriptOption,
   );
 
-  /** Vue, Angular and Web Components don't spread props, so `expandProps` changes nothing there. */
   readonly expandPropsOption = $derived(
     this.framework === "react" ||
       this.framework === "svelte" ||
       this.framework === "astro",
   );
 
-  /** Only React and Web Components have a JavaScript export to choose. */
   readonly exportTypeOption = $derived(
     this.framework === "react" || this.framework === "web-components",
   );
@@ -152,9 +155,36 @@ export class Playground {
       : this.filename.slice(this.filename.lastIndexOf(".") + 1),
   );
 
-  constructor() {
-    this.svgInput = INITIAL_SVG;
-    this.nameInput = INITIAL_NAME;
+  constructor(initial?: PlaygroundState) {
+    const { settings = {}, svg = null } = initial ?? {};
+    this.#applySettings(settings);
+    const saved = svg ?? { svg: INITIAL_SVG, name: INITIAL_NAME };
+    this.#restoreSvg(saved.svg, saved.name);
+
+    // Browser only, after hydration: restore what the server couldn't read.
+    $effect(() => {
+      untrack(() => {
+        if (!svg) {
+          const local = playgroundSvg.read();
+          if (local) this.#restoreSvg(local.svg, local.name);
+        }
+        if (this.optimize && !this.#optimizer) {
+          const showOptimized = this.showOptimized;
+          void this.#loadOptimizer().then(
+            () => (this.showOptimized = showOptimized),
+            () => (this.optimize = false),
+          );
+        }
+      });
+    });
+
+    $effect(() => {
+      playgroundSettings.write(this.settings);
+    });
+
+    $effect(() => {
+      playgroundSvg.write({ svg: this.svg.current, name: this.name.current });
+    });
 
     $effect(() => {
       const code = this.result.code;
@@ -197,6 +227,50 @@ export class Playground {
 
   #nextSvgPropId = 0;
 
+  get settings(): PlaygroundSettings {
+    return {
+      framework: this.framework,
+      typescript: this.typescript,
+      dimensions: this.dimensions,
+      optimize: this.optimize,
+      showOptimized: this.showOptimized,
+      expandProps: this.expandProps,
+      exportType: this.exportType,
+      svgProps: this.svgProps.map((row) => [row.name, row.value]),
+    };
+  }
+
+  #applySettings(settings: PlaygroundSettings) {
+    this.framework = settings.framework ?? this.framework;
+    this.typescript = settings.typescript ?? this.typescript;
+    this.dimensions = settings.dimensions ?? this.dimensions;
+    this.optimize = settings.optimize ?? this.optimize;
+    this.showOptimized = settings.showOptimized ?? this.optimize;
+    this.expandProps = settings.expandProps ?? this.expandProps;
+    this.exportType = settings.exportType ?? this.exportType;
+    this.svgProps = (settings.svgProps ?? []).map(([name, value]) => ({
+      id: this.#nextSvgPropId++,
+      name,
+      value,
+    }));
+  }
+
+  #restoreSvg(svg: string, name: string) {
+    this.svgInput = svg;
+    this.svg.flush(svg);
+    this.nameInput = name;
+    this.name.flush(name);
+  }
+
+  async #loadOptimizer() {
+    this.loadingOptimizer = true;
+    try {
+      this.#optimizer = await loadOptimizer();
+    } finally {
+      this.loadingOptimizer = false;
+    }
+  }
+
   addSvgProp() {
     this.svgProps.push({ id: this.#nextSvgPropId++, name: "", value: "" });
   }
@@ -211,14 +285,9 @@ export class Playground {
       this.showOptimized = value;
       return;
     }
-    this.loadingOptimizer = true;
-    try {
-      this.#optimizer = await loadOptimizer();
-      this.optimize = true;
-      this.showOptimized = true;
-    } finally {
-      this.loadingOptimizer = false;
-    }
+    await this.#loadOptimizer();
+    this.optimize = true;
+    this.showOptimized = true;
   }
 
   setSvg(value: string) {
@@ -250,11 +319,7 @@ export class Playground {
   }
 
   loadSvg(svg: string, source: string) {
-    const name = fileName("react", source).replace(/\.tsx$/, "");
-    this.svgInput = svg;
-    this.svg.flush(svg);
-    this.nameInput = name;
-    this.name.flush(name);
+    this.#restoreSvg(svg, fileName("react", source).replace(/\.tsx$/, ""));
   }
 }
 

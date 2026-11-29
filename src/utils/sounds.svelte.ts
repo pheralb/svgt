@@ -1,12 +1,11 @@
 import { minimal } from "@/audio";
 import { createContext } from "svelte";
 import { definePatch, ensureReady } from "@web-kits/audio";
+import { writeCookie } from "@/utils/storage";
 
 type SoundName = keyof typeof minimal._patch.sounds;
 
 export const SOUNDS_COOKIE = "svgt-sounds";
-
-const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const CLICKABLE = [
   "button",
@@ -32,7 +31,7 @@ export class Sounds {
 
   set(enabled: boolean): void {
     this.enabled = enabled;
-    document.cookie = `${SOUNDS_COOKIE}=${enabled ? "on" : "off"}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
+    writeCookie(SOUNDS_COOKIE, enabled ? "on" : "off");
   }
 
   play(name: SoundName, force = false): void {
