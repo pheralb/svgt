@@ -1,5 +1,5 @@
 {
-  "name": "svgt",
+  "name": "@svgt/core",
   "version": "0.1.0",
   "description": "A zero-dependency library to transform SVG into framework components.",
   "type": "module",
