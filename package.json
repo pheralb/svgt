@@ -26,10 +26,10 @@
     "fix:format": "prettier --write \"**/*.{ts,js,mjs,json,svelte,md}\" --cache"
   },
   "dependencies": {
+    "@svgt/core": "workspace:*",
     "@web-kits/audio": "0.2.0",
     "mode-watcher": "1.1.0",
-    "motion": "14.14.0",
-    "@svgt/core": "workspace:*"
+    "motion": "14.14.0"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
@@ -40,7 +40,7 @@
     "@mdsvex/plugin-external-links": "0.1.1",
     "@mdsvex/plugin-toc": "0.1.2",
     "@pierre/highlights": "0.6.0",
-    "@sveltejs/adapter-auto": "9.0.0",
+    "@sveltejs/adapter-node": "6.0.6",
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@svgt/validator": "workspace:*",
@@ -49,7 +49,6 @@
     "@types/node": "catalog:",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/svelte": "0.1.0-beta.17",
-    "@vite-pwa/sveltekit": "^2.0.4",
     "cn": "0.5.2",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.9",
