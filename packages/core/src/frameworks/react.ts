@@ -27,10 +27,7 @@ const styleToObject = (style: string): string => {
       if (!property || !value) return null;
       const key = property.startsWith("--")
         ? JSON.stringify(property)
-        : toCamelCase(property.replace(/^-ms-/, "ms-").toLowerCase()).replace(
-            /^-([a-z])/,
-            (_, char: string) => char.toUpperCase(),
-          );
+        : toCamelCase(property.toLowerCase().replace(/^-ms-/, "ms-"));
       return `${key}: ${JSON.stringify(value)}`;
     })
     .filter(Boolean);
