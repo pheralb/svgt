@@ -1,7 +1,7 @@
 import type { CliOptions } from "../types";
 
 import { mkdir } from "node:fs/promises";
-import { fileName } from "svgt/frameworks";
+import { fileName } from "@svgt/core/frameworks";
 import { join, relative, resolve } from "node:path";
 
 import { colors, logger } from "../logger";

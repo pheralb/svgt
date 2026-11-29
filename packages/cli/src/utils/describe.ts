@@ -1,4 +1,4 @@
-import type { SvgProps } from "svgt";
+import type { SvgProps } from "@svgt/core";
 import type { CliOptions } from "../types";
 
 const describeSvgProps = (props: SvgProps = {}): string[] =>

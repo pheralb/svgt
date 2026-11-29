@@ -1,4 +1,4 @@
-import type { ExpandProps, ExportType, Framework } from "svgt";
+import type { ExpandProps, ExportType, Framework } from "@svgt/core";
 
 export interface CliOptions {
   framework: Framework;

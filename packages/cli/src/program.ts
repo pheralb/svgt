@@ -1,5 +1,5 @@
 import { Command, Option } from "commander";
-import { FRAMEWORK_IDS } from "svgt/frameworks";
+import { FRAMEWORK_IDS } from "@svgt/core/frameworks";
 
 import { collect } from "./utils/collect";
 import { convert } from "./commands/convert";

@@ -1,6 +1,6 @@
 import type { CliOptions } from "./types";
 
-import { FRAMEWORKS } from "svgt/frameworks";
+import { FRAMEWORKS } from "@svgt/core/frameworks";
 import { describeOptions } from "./utils/describe";
 import {
   transform,
@@ -8,7 +8,7 @@ import {
   type Framework,
   type SvgProps,
   type TransformOptions,
-} from "svgt";
+} from "@svgt/core";
 
 const EXPORT_TYPE_FRAMEWORKS: readonly Framework[] = [
   "react",
