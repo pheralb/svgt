@@ -1,5 +1,6 @@
 <script lang="ts">
   import { cn } from "@/utils/cn";
+  import { svgPreview } from "@/utils/svg-preview";
   import { Input } from "@/components/ui/input";
   import { Button } from "@/components/ui/button";
   import * as Tooltip from "@/components/ui/tooltip";
@@ -22,6 +23,7 @@
   let fileInput = $state<HTMLInputElement>();
 
   const dragging = $derived(dragDepth > 0);
+
   // Falls back to the original when SVGO is turned off:
   const showOptimized = $derived(
     playground.optimize && playground.showOptimized,
@@ -74,6 +76,18 @@
     dragDepth = 0;
   };
 </script>
+
+{#snippet thumbnail(svg: string, alt: string, title: string)}
+  {@const light = svgPreview(svg, "light")}
+  {@const dark = svgPreview(svg, "dark")}
+  <img src={light.src} {alt} {title} class="size-8 p-1 dark:hidden" />
+  <img
+    src={dark.src}
+    {alt}
+    {title}
+    class={cn("hidden size-8 p-1 dark:block", dark.invert && "invert")}
+  />
+{/snippet}
 
 <svelte:window
   ondragover={preventNavigation}
@@ -198,19 +212,17 @@
       </Tooltip.Root>
     </div>
     <div class="flex shrink-0 items-center gap-1.5">
-      <img
-        src={playground.preview}
-        alt="Original preview"
-        title="Original"
-        class="size-8 rounded-lg border border-neutral-200 bg-neutral-50 p-1.5"
-      />
-      {#if playground.optimizedPreview}
-        <img
-          src={playground.optimizedPreview}
-          alt="Optimized preview"
-          title="Optimized with SVGO"
-          class="size-8 rounded-lg border border-neutral-200 bg-neutral-50 p-1.5"
-        />
+      {@render thumbnail(
+        playground.svg.current,
+        "Original preview",
+        "Original",
+      )}
+      {#if playground.optimizedSvg !== null}
+        {@render thumbnail(
+          playground.optimizedSvg,
+          "Optimized preview",
+          "Optimized with SVGO",
+        )}
       {/if}
     </div>
   </PanelHeader>

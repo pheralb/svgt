@@ -26,13 +26,6 @@ export const isSvgFile = (file: File) =>
 export const formatTime = (ms: number) =>
   ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`;
 
-const toDataUrl = (svg: string) => {
-  const source = /<svg[^>]*\sxmlns=/.test(svg)
-    ? svg
-    : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
-};
-
 const loadOptimizer = async (): Promise<PreTransform> => {
   const { optimize } = await import("svgo/browser");
   let input: string | undefined;
@@ -148,11 +141,6 @@ export class Playground {
       return null;
     }
   });
-
-  readonly preview = $derived(toDataUrl(this.svg.current));
-  readonly optimizedPreview = $derived(
-    this.optimizedSvg === null ? null : toDataUrl(this.optimizedSvg),
-  );
 
   readonly filename = $derived(
     fileName(this.framework, this.name.current, this.typescript),
