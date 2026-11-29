@@ -15,7 +15,7 @@
 
   .code-block {
     --code-block-line: var(--color-neutral-200);
-    --code-block-surface: var(--color-neutral-50);
+    --code-block-surface: var(--color-white);
     --code-block-text: var(--color-neutral-800);
     --code-block-muted: var(--color-neutral-500);
 

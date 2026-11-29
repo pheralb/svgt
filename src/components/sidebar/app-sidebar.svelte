@@ -47,7 +47,7 @@
   aria-label="Main"
   class={cn(
     "relative z-10 flex shrink-0 items-center gap-1",
-    "border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900",
+    "border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900",
     "order-last justify-between border-t px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]",
     "md:order-0 md:w-15 md:flex-col md:justify-start md:border-t-0 md:border-r md:px-0 md:pt-0 md:pb-3",
   )}

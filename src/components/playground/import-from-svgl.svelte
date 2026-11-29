@@ -242,9 +242,9 @@
                 class={cn(
                   "group flex h-24 w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-lg px-2 outline-none",
                   "transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:transition-none",
-                  "hover:bg-neutral-100 dark:hover:bg-white/6",
-                  "focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-inset dark:focus-visible:ring-neutral-500",
-                  pending && "bg-neutral-100 dark:bg-white/6",
+                  "hover:bg-neutral-950/5 dark:hover:bg-white/6",
+                  "focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-inset dark:focus-visible:ring-neutral-400",
+                  pending && "bg-neutral-950/5 dark:bg-white/6",
                 )}
               >
                 <img

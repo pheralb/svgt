@@ -59,7 +59,7 @@
   <header
     class={cn(
       "sticky top-0 z-20 flex h-12 shrink-0 items-center justify-between border-b pr-2 pl-4 md:hidden short:static",
-      "bg-neutral-100/90 backdrop-blur-sm dark:bg-neutral-900/90",
+      "bg-neutral-50/90 backdrop-blur-sm dark:bg-neutral-900/90",
       surface,
     )}
   >

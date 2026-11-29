@@ -51,7 +51,7 @@
     >
       {#each lines as line, index (index)}
         {#if lineNumbers}
-          <div class="pr-4 text-right text-neutral-400">{index + 1}</div>
+          <div class="pr-4 text-right text-neutral-500">{index + 1}</div>
         {/if}
         <div class={cn("invisible min-w-0 pr-4", wrap)}>{line || " "}</div>
       {/each}

@@ -14,7 +14,7 @@
     "relative shrink-0 bg-neutral-200 transition-colors outline-none dark:bg-neutral-800",
     "data-[orientation=horizontal]:w-px data-[orientation=vertical]:h-px data-[orientation=vertical]:w-full",
     "data-dragging:bg-neutral-500 data-hovering:bg-neutral-400 dark:data-dragging:bg-neutral-500 dark:data-hovering:bg-neutral-600",
-    "focus-visible:bg-neutral-500 focus-visible:ring-3 focus-visible:ring-neutral-400/50",
+    "focus-visible:bg-neutral-500 focus-visible:ring-2 focus-visible:ring-neutral-500",
     "data-disabled:pointer-events-none motion-reduce:transition-none",
     className,
   )}

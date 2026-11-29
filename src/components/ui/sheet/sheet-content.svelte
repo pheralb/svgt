@@ -13,7 +13,7 @@
   class={cn(
     "my-2 flex h-[calc(100dvh-1rem)] w-[min(22rem,calc(100%-1rem))] flex-col overflow-hidden rounded-xl outline-none",
     "data-[side=left]:mr-auto data-[side=left]:ml-2 data-[side=right]:mr-2 data-[side=right]:ml-auto",
-    "bg-white text-sm text-neutral-950 shadow-xl",
+    "bg-neutral-50 text-sm text-neutral-950 shadow-xl ring-1 ring-neutral-200",
     "dark:bg-neutral-900 dark:text-neutral-50 dark:shadow-none dark:ring-1 dark:ring-white/10",
     className,
   )}

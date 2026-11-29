@@ -31,8 +31,8 @@
   <PanelHeader
     class={[
       "flex-nowrap gap-x-2 gap-y-0 pl-2",
-      "bg-neutral-200/50 dark:bg-neutral-900",
-      "[--tab-bg:var(--color-neutral-100)] [--tab-border:var(--color-neutral-200)]",
+      "bg-neutral-100 dark:bg-neutral-900",
+      "[--tab-bg:var(--color-neutral-50)] [--tab-border:var(--color-neutral-200)]",
       "dark:[--tab-bg:var(--color-neutral-900)] dark:[--tab-border:var(--color-neutral-800)]",
       "items-center py-1.5",
       "md:items-end md:pt-1 md:pb-0",

@@ -202,7 +202,7 @@
               class={cn(
                 "field-sizing-content max-w-full min-w-[10ch] px-2 font-mono text-sm tracking-tight",
                 "border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent",
-                "hover:bg-neutral-100 dark:hover:bg-neutral-800/60",
+                "hover:bg-neutral-950/5 dark:hover:bg-neutral-800/60",
                 "focus-visible:bg-white dark:focus-visible:bg-white/4.5",
               )}
             />

@@ -14,7 +14,7 @@
 <Input
   bind:value
   class={cn(
-    "h-8 w-full min-w-0 rounded-lg border border-neutral-200 bg-white px-2.5 text-sm text-neutral-950 shadow-xs transition-[color,box-shadow] outline-none placeholder:text-neutral-500 focus-visible:border-neutral-400 focus-visible:ring-3 focus-visible:ring-neutral-400/50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/15 dark:bg-white/4.5 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus-visible:border-neutral-500 dark:focus-visible:ring-neutral-500/50",
+    "h-8 w-full min-w-0 rounded-lg border border-neutral-950/45 bg-white px-2.5 text-sm text-neutral-950 shadow-xs transition-[color,box-shadow] outline-none placeholder:text-neutral-500 focus-visible:border-neutral-500 focus-visible:ring-2 focus-visible:ring-neutral-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/35 dark:bg-white/4.5 dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:focus-visible:border-neutral-400 dark:focus-visible:ring-neutral-400",
     className,
   )}
   {...rest}

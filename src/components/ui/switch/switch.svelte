@@ -15,7 +15,7 @@
   bind:checked
   class={cn(
     "relative after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-['']",
-    "inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-neutral-400/50 data-checked:bg-neutral-900 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-unchecked:bg-neutral-200 dark:focus-visible:ring-neutral-500/50 dark:data-checked:bg-neutral-200 dark:data-unchecked:bg-white/15",
+    "inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 data-checked:bg-neutral-900 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-unchecked:bg-neutral-950/45 dark:focus-visible:ring-neutral-400 dark:data-checked:bg-neutral-200 dark:data-unchecked:bg-white/35",
     className,
   )}
   {...rest}

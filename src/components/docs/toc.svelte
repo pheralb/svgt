@@ -83,7 +83,7 @@
             "block rounded-md px-2.5 text-neutral-600 dark:text-neutral-400",
             nested ? "py-1" : "py-1.5",
             "hover:bg-black/5 hover:text-neutral-950 dark:hover:bg-white/5 dark:hover:text-neutral-50",
-            "outline-none focus-visible:ring-3 focus-visible:ring-neutral-400/50",
+            "outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:focus-visible:ring-neutral-400",
             current && "text-neutral-950 dark:text-white",
           )}
         >
