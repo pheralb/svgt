@@ -1,0 +1,24 @@
+# Installed and built inside the image
+node_modules
+**/node_modules
+build
+.svelte-kit
+**/dist
+.turbo
+**/.turbo
+packages/validator/src/generated
+
+# Not needed to build
+.git
+.github
+.changeset
+.claude
+.agents
+.vscode
+Dockerfile
+.dockerignore
+
+# Secrets
+.env
+.env.*
+!.env.example
