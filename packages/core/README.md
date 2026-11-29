@@ -5,7 +5,7 @@ A zero-dependency library to transform SVG into components for React, Svelte, Vu
 ## Installation
 
 ```bash
-npm i svgt
+npm i @svgt/core
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ npm i svgt
 Import `transform()` and pass it an SVG string and a framework. It returns the component's source code as a string.
 
 ```ts
-import { transform } from "svgt";
+import { transform } from "@svgt/core";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>`;
 
@@ -25,23 +25,23 @@ transform(svg, "react", { output: { name: "ArrowLeft" } });
 The main entry point includes every framework. To bundle only one, import `transform()` from its entry point, which takes no `framework` argument:
 
 ```ts
-import { transform } from "svgt/react";
+import { transform } from "@svgt/core/react";
 
 transform(svg, { output: { name: "ArrowLeft" } });
 ```
 
-| Framework      | `framework` value  | Entry point           |
-| -------------- | ------------------ | --------------------- |
-| React          | `"react"`          | `svgt/react`          |
-| Svelte         | `"svelte"`         | `svgt/svelte`         |
-| Vue            | `"vue"`            | `svgt/vue`            |
-| Angular        | `"angular"`        | `svgt/angular`        |
-| Astro          | `"astro"`          | `svgt/astro`          |
-| Web Components | `"web-components"` | `svgt/web-components` |
+| Framework      | `framework` value  | Entry point                 |
+| -------------- | ------------------ | --------------------------- |
+| React          | `"react"`          | `@svgt/core/react`          |
+| Svelte         | `"svelte"`         | `@svgt/core/svelte`         |
+| Vue            | `"vue"`            | `@svgt/core/vue`            |
+| Angular        | `"angular"`        | `@svgt/core/angular`        |
+| Astro          | `"astro"`          | `@svgt/core/astro`          |
+| Web Components | `"web-components"` | `@svgt/core/web-components` |
 
 ### Framework details
 
-`svgt/frameworks` describes each framework without importing any transformer. Use it to build a framework picker or to name the generated file:
+`@svgt/core/frameworks` describes each framework without importing any transformer. Use it to build a framework picker or to name the generated file:
 
 ```ts
 import {
@@ -49,7 +49,7 @@ import {
   FRAMEWORK_IDS,
   fileName,
   isFramework,
-} from "svgt/frameworks";
+} from "@svgt/core/frameworks";
 
 FRAMEWORK_IDS; // ["react", "svelte", "vue", ...]
 FRAMEWORKS.vue.label; // "Vue"
@@ -249,8 +249,6 @@ transform(svg, "react", {
 
 > Svelte, Vue and Astro ignore it, because those components are files. Angular ignores it too: its class is always exported directly.
 
-From [the CLI](../cli/README.md), use `--export-type directly`.
-
 ### Dimensions
 
 `output.dimensions` keeps the `width` and `height` attributes of the root `<svg>`. Set it to `false` to remove them, so the icon is sized with CSS:
@@ -281,12 +279,6 @@ transform(svg, "react", {
 - It runs after `dimensions`, so `{ dimensions: false, svgProps: { width: "1em", height: "1em" } }` replaces the original size with `1em`.
 - The values are static strings. Props passed to the component still override them where the framework spreads them onto the `<svg>`.
 
-From the CLI, repeat `--svg-prop`:
-
-```bash
-npx @svgt/cli icon.svg -f react --svg-prop aria-hidden=true --svg-prop class
-```
-
 ### Expand props
 
 `output.expandProps` sets where the component's props are spread on the root `<svg>`:
@@ -304,20 +296,17 @@ transform(svg, "react", {
 - It runs after `svgProps`, so with `"end"` props also override the attributes set there.
 - Vue, Angular and Web Components ignore it: Vue passes attributes through on its own, and the others don't spread props.
 
-From the CLI, use `--expand-props`, with `none` for `false`:
-
-```bash
-npx @svgt/cli icon.svg -f react --expand-props start
-```
-
 ### Pre-transform
 
 `preTransform` runs on the SVG string before svgt parses it, and returns the SVG string to transform.
 
-- Example with [SVGO](https://github.com/svg/svgo):
+#### SVGO
+
+Example with [SVGO](https://github.com/svg/svgo):
 
 ```ts
 import { optimize } from "svgo";
+import { transform } from "@svgt/core";
 
 transform(svg, "react", {
   preTransform: (svg) => optimize(svg, { multipass: true }).data,
@@ -327,6 +316,11 @@ transform(svg, "react", {
 ## Errors
 
 `transform()` throws an `Error` prefixed with `[svgt]` when the SVG can't be parsed, such as `[svgt] Unclosed tag <div> (at position 5)`. It also throws when `preTransform` throws (`[svgt] preTransform failed: ...`, with the original error as `cause`) or doesn't return a string, when `output.svgProps` has an invalid attribute name (`[svgt] Invalid attribute name in svgProps: "1bad"`), when `output.exportType` isn't `"default"` or `"directly"`, and when `output.expandProps` isn't `"start"`, `"end"` or `false`.
+
+## References
+
+- [gregberge/svgr](https://react-svgr.com/) - Transform SVGs into React components.
+- [SVGO](https://github.com/svg/svgo) - SVG Optimizer for Node.js and CLI.
 
 ## License
 

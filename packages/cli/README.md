@@ -28,25 +28,25 @@ cat icon.svg | svgt --framework <framework> [options]
 - Convert a single SVG file. This writes `ArrowLeft.tsx` to the current folder:
 
 ```bash
-    svgt arrow-left.svg --framework react
+svgt arrow-left.svg --framework react
 ```
 
 - Write it to another folder:
 
 ```bash
-  svgt arrow-left.svg --framework react --out src/components
+svgt arrow-left.svg --framework react --out src/components
 ```
 
 - Convert every SVG file in a folder, including its subfolders. Hidden folders, `node_modules`, `dist` and `build` are skipped:
 
 ```bash
-  svgt icons/ --framework svelte --out src/lib/icons
+svgt icons/ --framework svelte --out src/lib/icons
 ```
 
 - Pick the files from a list. When you pass no files or folders and stdin is a terminal, the CLI lists every SVG under the current folder:
 
 ```bash
-  svgt --framework react
+svgt --framework react
 ```
 
 | Key              | Action                 |
@@ -60,7 +60,7 @@ cat icon.svg | svgt --framework <framework> [options]
 - Read the SVG from stdin. The component is named `SvgIcon` unless you pass `--name`:
 
 ```bash
-  cat icon.svg | svgt --framework vue --name ArrowLeft
+cat icon.svg | svgt --framework vue --name ArrowLeft
 ```
 
 ## Options
@@ -79,7 +79,7 @@ cat icon.svg | svgt --framework <framework> [options]
 | `-h`, `--help`             | Show the help.                                                                                                                                  |
 | `-v`, `--version`          | Show the version.                                                                                                                               |
 
-Each option maps to a `transform()` option, documented in the [svgt README](../core/README.md#options):
+Each option maps to a `transform()` option, documented in the [`@svgt/core` README](../core/README.md#options):
 
 ```bash
 svgt icon.svg -f react --svg-prop aria-hidden=true --svg-prop class --expand-props start
