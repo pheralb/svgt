@@ -11,3 +11,6 @@ bun.lockb
 # Generated
 packages/validator/src/generated/
 src/audio/
+
+# Symlink (stored as plain text on Windows)
+/README.md
