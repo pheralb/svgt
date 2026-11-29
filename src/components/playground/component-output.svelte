@@ -100,7 +100,7 @@
           aria-label="{FRAMEWORKS[id].label} component"
           lang={playground.outputLang}
           code={playground.result.code ?? ""}
-          class="min-h-0 flex-1"
+          class="min-h-0 flex-1 scroll-fade-y"
         />
       {/if}
     </Tabs.Content>
