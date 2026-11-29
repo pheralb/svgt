@@ -4,6 +4,15 @@
   "description": "Transform SVG files into frontend components from the terminal.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pheralb/svgt.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/pheralb/svgt#readme",
+  "bugs": {
+    "url": "https://github.com/pheralb/svgt/issues"
+  },
   "files": [
     "dist"
   ],

@@ -14,6 +14,9 @@
     "build:web": "vite build",
     "link": "cd packages/cli && npm link",
     "unlink": "npm rm -g @svgt/cli",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm install --lockfile-only",
+    "release": "pnpm build:core && pnpm build:cli && changeset publish",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -29,6 +32,7 @@
     "svgt": "workspace:*"
   },
   "devDependencies": {
+    "@changesets/cli": "3.1.0",
     "@eslint/js": "10.0.1",
     "@lucide/svelte": "1.82.0",
     "@mdsvex/plugin-anchors": "0.1.1",

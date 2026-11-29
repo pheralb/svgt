@@ -1,9 +1,18 @@
 {
   "name": "svgt",
   "version": "0.1.0",
-  "description": "A zero-dependency library to transform SVG into various component frameworks.",
+  "description": "A zero-dependency library to transform SVG into framework components.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pheralb/svgt.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/pheralb/svgt#readme",
+  "bugs": {
+    "url": "https://github.com/pheralb/svgt/issues"
+  },
   "sideEffects": false,
   "files": [
     "dist"
