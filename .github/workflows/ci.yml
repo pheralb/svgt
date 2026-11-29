@@ -45,5 +45,8 @@ jobs:
       - name: Build Playground
         run: pnpm build:playground
 
+      - name: Test
+        run: pnpm test
+
       - name: Lint
         run: pnpm lint
