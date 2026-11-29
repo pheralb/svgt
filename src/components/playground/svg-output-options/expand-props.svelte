@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { ExpandProps } from "svgt";
+  import type { ExpandProps } from "@svgt/core";
 
   import * as Select from "@/components/ui/select";
-  import { FRAMEWORKS } from "svgt/frameworks";
+  import { FRAMEWORKS } from "@svgt/core/frameworks";
   import { getPlayground } from "@/components/playground/playground.svelte";
 
   const playground = getPlayground();

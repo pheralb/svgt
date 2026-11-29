@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { DiagnosticCategory } from "@svgt/validator";
-  import { version as svgtVersion } from "svgt/package.json";
+  import { version as svgtVersion } from "@svgt/core/package.json";
 
   import CircleIcon from "@lucide/svelte/icons/circle";
   import CircleXIcon from "@lucide/svelte/icons/circle-x";
@@ -45,7 +45,7 @@
   const label = $derived(LABELS[status]);
 
   const libraries = $derived([
-    { name: "svgt", version: svgtVersion },
+    { name: "@svgt/core", version: svgtVersion },
     ...playground.tools,
   ]);
 </script>

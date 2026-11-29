@@ -12,7 +12,7 @@ const prompts: Record<DocsPage, PromptBuilder> = {
       `1. Read ${docsUrl} for the full API, and follow it over what you remember about svgt.`,
       `2. Find which framework this project uses (${FRAMEWORKS}). If it isn't one of them, or it uses more than one, stop and ask me.`,
       "3. Install svgt with the project's package manager. If a release-age policy blocks the install, stop and ask me instead of changing it.",
-      '4. Import transform() from the framework\'s own entry point (for example "svgt/react") so only that framework is bundled.',
+      '4. Import transform() from the framework\'s own entry point (for example "@svgt/core/react") so only that framework is bundled.',
       "5. Match the project's conventions: TypeScript or JavaScript, component naming, and where components live. Pick the transform() options that fit them.",
       "6. Ask me where the SVGs come from and what to build with them before writing the integration.",
     ].join("\n"),

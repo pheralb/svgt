@@ -4,12 +4,12 @@ import {
   type ExportType,
   type PreTransform,
   type SvgProps,
-} from "svgt";
+} from "@svgt/core";
 
 import { createContext } from "svelte";
 import { Debounced } from "@/utils/debounced.svelte";
 
-import { fileName, FRAMEWORKS, type Framework } from "svgt/frameworks";
+import { fileName, FRAMEWORKS, type Framework } from "@svgt/core/frameworks";
 import { validate, type ToolVersion, type Validation } from "@svgt/validator";
 
 const INITIAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

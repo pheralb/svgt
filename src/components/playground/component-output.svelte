@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { FRAMEWORKS, FRAMEWORK_IDS, type Framework } from "svgt/frameworks";
+  import {
+    FRAMEWORKS,
+    FRAMEWORK_IDS,
+    type Framework,
+  } from "@svgt/core/frameworks";
 
   import * as Tabs from "@/components/ui/tabs";
   import * as ScrollArea from "@/components/ui/scroll-area";
