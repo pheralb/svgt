@@ -38,3 +38,7 @@ AGENTS.md
 
 # Validator
 /packages/validator/src/generated/
+
+# Tests
+coverage
+.vitest

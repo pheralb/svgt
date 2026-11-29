@@ -10,6 +10,7 @@
     "build:cli": "turbo run build --filter=@svgt/cli",
     "build:core": "turbo run build --filter=@svgt/core",
     "build:playground": "turbo run build:web",
+    "test": "turbo run test",
     "dev:web": "vite dev",
     "build:web": "vite build",
     "link": "cd packages/cli && npm link",
