@@ -7,6 +7,7 @@
   import MarkdownActions from "@/components/docs/markdown-actions.svelte";
 
   import * as Sheet from "@/components/ui/sheet";
+  import * as ScrollArea from "@/components/ui/scroll-area";
   import { Button } from "@/components/ui/button";
   import TableOfContentsIcon from "@lucide/svelte/icons/table-of-contents";
 
@@ -39,9 +40,16 @@
 </script>
 
 {#snippet sidebar(onnavigate?: (id: string, event: MouseEvent) => void)}
-  <Toc {headings} {onnavigate} />
+  <ScrollArea.Root type="hover" class="relative -m-1 flex min-h-0 flex-1">
+    <ScrollArea.Viewport
+      class="scrollbar-none min-h-0 flex-1 scroll-fade-y overscroll-contain p-1"
+    >
+      <Toc {headings} {onnavigate} />
+    </ScrollArea.Viewport>
+    <ScrollArea.Scrollbar orientation="vertical" class="-mr-2" />
+  </ScrollArea.Root>
   {#if docsPage}
-    <div class={cn("mt-auto border-t pt-3", surface)}>
+    <div class={cn("mt-3 border-t pt-3", surface)}>
       <MarkdownActions page={docsPage} />
     </div>
   {/if}
@@ -77,9 +85,7 @@
         <Sheet.Header>
           <Sheet.Title class="font-serif text-xl font-normal">Docs</Sheet.Title>
         </Sheet.Header>
-        <div
-          class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pt-4 pb-3"
-        >
+        <div class="flex min-h-0 flex-1 flex-col px-3 pt-4 pb-3">
           {@render sidebar(onSheetNavigate)}
         </div>
       </Sheet.Content>
@@ -88,7 +94,7 @@
 
   <aside
     class={cn(
-      "sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-auto border-r px-4 pt-7 pb-3 md:flex",
+      "sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r px-4 pt-7 pb-3 md:flex",
       surface,
     )}
   >

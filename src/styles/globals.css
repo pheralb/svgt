@@ -107,6 +107,36 @@
   }
 }
 
+@keyframes scroll-fade-y {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 1.5rem;
+  }
+  10%,
+  90% {
+    --fade-start: 1.5rem;
+    --fade-end: 1.5rem;
+  }
+  100% {
+    --fade-start: 1.5rem;
+    --fade-end: 0px;
+  }
+}
+
+@utility scroll-fade-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+    animation: scroll-fade-y linear both;
+    animation-timeline: scroll(self block);
+  }
+}
+
 /* Code highlighting */
 :root {
   color-scheme: light;
