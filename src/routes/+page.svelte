@@ -1,5 +1,6 @@
 <script lang="ts">
   import { globals } from "@/globals";
+  import Seo from "@/components/seo/seo.svelte";
   import { MediaQuery } from "svelte/reactivity";
   import { cn } from "@/utils/cn";
   import { untrack } from "svelte";
@@ -24,10 +25,10 @@
   const wide = new MediaQuery(PLAYGROUND_SPLIT, true);
 </script>
 
-<svelte:head>
-  <title>{globals.appTitle} - {globals.appSubtitle}</title>
-  <meta name="description" content={globals.appDescription} />
-</svelte:head>
+<Seo
+  title="{globals.appTitle} - {globals.appSubtitle}"
+  ogTitle={globals.appSubtitle}
+/>
 
 <Resizable.Root
   autoSaveId="playground"
