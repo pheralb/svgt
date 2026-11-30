@@ -30,7 +30,8 @@
     "@svgt/core": "workspace:*",
     "@web-kits/audio": "0.2.0",
     "mode-watcher": "1.1.0",
-    "motion": "14.14.0"
+    "motion": "14.14.0",
+    "takumi-js": "2.22.1"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",
