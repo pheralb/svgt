@@ -3,7 +3,7 @@
 
   export interface OgImageProps {
     title: string;
-    description?: string;
+    subtitle?: string;
   }
 
   const APP_LOGO = svgDataUri(APP_GLYPH, "#ffffff", "evenodd");
@@ -14,7 +14,7 @@
 </script>
 
 <script lang="ts">
-  let { title, description }: OgImageProps = $props();
+  let { title, subtitle }: OgImageProps = $props();
 </script>
 
 <div
@@ -26,9 +26,9 @@
     >
       {title}
     </h1>
-    {#if description}
-      <p class="line-clamp-2 max-w-240 text-3xl leading-snug text-neutral-400">
-        {description}
+    {#if subtitle}
+      <p class="line-clamp-2 text-3xl leading-snug text-neutral-400">
+        {subtitle}
       </p>
     {/if}
   </div>

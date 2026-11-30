@@ -7,7 +7,8 @@
 <Seo
   title="CLI - Docs - {globals.appTitle}"
   ogTitle="@svgt/cli"
-  description="A CLI to transform SVG files into frontend components."
+  ogSubtitle={globals.cliDescription}
+  description={globals.cliDescription}
 />
 
 <Readme />

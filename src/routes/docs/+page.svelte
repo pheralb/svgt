@@ -7,7 +7,8 @@
 <Seo
   title="Docs - {globals.appTitle}"
   ogTitle="@svgt/core"
-  description="A zero-dependency library to transform SVG into components for React, Svelte, Vue, Angular, Astro and Web Components."
+  ogSubtitle={globals.coreDescription}
+  description={globals.coreDescription}
 />
 
 <Readme />

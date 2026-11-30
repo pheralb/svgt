@@ -6,12 +6,14 @@
     title: string;
     description?: string;
     ogTitle?: string;
+    ogSubtitle?: string;
   }
 
   let {
     title,
     description = globals.appDescription,
     ogTitle,
+    ogSubtitle,
   }: Props = $props();
 
   const canonical = $derived(new URL(page.url.pathname, page.url.origin).href);
@@ -19,7 +21,7 @@
   const image = $derived.by(() => {
     const url = new URL("/og", page.url.origin);
     url.searchParams.set("title", ogTitle ?? title);
-    url.searchParams.set("description", description);
+    if (ogSubtitle) url.searchParams.set("subtitle", ogSubtitle);
     return url.href;
   });
 </script>

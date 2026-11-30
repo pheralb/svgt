@@ -45,7 +45,7 @@ export const GET: RequestHandler = async ({ url, fetch }) => {
   const { head, body } = await render(OgImage, {
     props: {
       title: param(url, "title", 90) ?? globals.appSubtitle,
-      description: param(url, "description", 160) ?? globals.appDescription,
+      subtitle: param(url, "subtitle", 160),
     },
   });
 
