@@ -1,5 +1,5 @@
 import { codeToHtml, isSupportedLanguage } from "@pierre/highlights";
-import { pierreLightSoft, pierreDarkSoft } from "@pierre/highlights/themes";
+import { githubLight, pierreDarkSoft } from "@pierre/highlights/themes";
 
 const decoder = new TextDecoder();
 
@@ -8,7 +8,7 @@ export const highlight = (code: string, lang: string): string | null => {
   return decoder.decode(
     codeToHtml(code, {
       lang,
-      themes: { light: pierreLightSoft, dark: pierreDarkSoft },
+      themes: { light: githubLight, dark: pierreDarkSoft },
       defaultColor: "light-dark()",
     }),
   );
