@@ -88,13 +88,11 @@ export class Playground {
   );
 
   readonly expandPropsOption = $derived(
-    this.framework === "react" ||
-      this.framework === "svelte" ||
-      this.framework === "astro",
+    FRAMEWORKS[this.framework].expandPropsOption,
   );
 
   readonly exportTypeOption = $derived(
-    this.framework === "react" || this.framework === "web-components",
+    FRAMEWORKS[this.framework].exportTypeOption,
   );
 
   readonly typescriptShown = $derived(

@@ -34,6 +34,34 @@ describe("FRAMEWORKS", () => {
       expect(FRAMEWORKS[framework].typescriptOption).toBe(expected);
     },
   );
+
+  test.for([
+    ["react", true],
+    ["svelte", false],
+    ["vue", false],
+    ["angular", false],
+    ["astro", false],
+    ["web-components", true],
+  ] satisfies [Framework, boolean][])(
+    "%s uses the exportType option: %s",
+    ([framework, expected]) => {
+      expect(FRAMEWORKS[framework].exportTypeOption).toBe(expected);
+    },
+  );
+
+  test.for([
+    ["react", true],
+    ["svelte", true],
+    ["vue", false],
+    ["angular", false],
+    ["astro", true],
+    ["web-components", false],
+  ] satisfies [Framework, boolean][])(
+    "%s uses the expandProps option: %s",
+    ([framework, expected]) => {
+      expect(FRAMEWORKS[framework].expandPropsOption).toBe(expected);
+    },
+  );
 });
 
 describe("fileName", () => {

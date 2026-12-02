@@ -10,11 +10,6 @@ import {
   type TransformOptions,
 } from "@svgt/core";
 
-const EXPORT_TYPE_FRAMEWORKS: readonly Framework[] = [
-  "react",
-  "web-components",
-];
-
 const EXPAND_PROPS: Record<CliOptions["expandProps"], ExpandProps> = {
   start: "start",
   end: "end",
@@ -41,15 +36,15 @@ export interface Settings {
 
 export const resolveSettings = (options: CliOptions): Settings => {
   const { framework } = options;
-  const { label, typescriptOption } = FRAMEWORKS[framework];
+  const { label, typescriptOption, exportTypeOption, expandPropsOption } =
+    FRAMEWORKS[framework];
 
   if (options.js && !typescriptOption)
     throw new Error(`--js has no effect with ${label}.`);
-  if (
-    options.exportType !== "default" &&
-    !EXPORT_TYPE_FRAMEWORKS.includes(framework)
-  )
+  if (options.exportType !== "default" && !exportTypeOption)
     throw new Error(`--export-type has no effect with ${label}.`);
+  if (options.expandProps !== "end" && !expandPropsOption)
+    throw new Error(`--expand-props has no effect with ${label}.`);
 
   const typescript = !options.js;
   const svgProps = parseSvgProps(options.svgProp);
