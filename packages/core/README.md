@@ -54,18 +54,20 @@ import {
 FRAMEWORK_IDS; // ["react", "svelte", "vue", ...]
 FRAMEWORKS.vue.label; // "Vue"
 FRAMEWORKS.vue.typescriptOption; // false
+FRAMEWORKS.react.exportTypeOption; // true
+FRAMEWORKS.vue.expandPropsOption; // false
 
 fileName("react", "arrow-left"); // "ArrowLeft.tsx (tsx)"
 fileName("react", "arrow-left", false); // "ArrowLeft.jsx (jsx)"
 fileName("angular", "ArrowLeft"); // "arrow-left.component.ts"
 ```
 
-| Export                                  | Description                                                                                                               |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `FRAMEWORK_IDS`                         | Every `framework` value, in display order.                                                                                |
-| `FRAMEWORKS`                            | Each framework's `label`, whether it accepts the `typescript` option (`typescriptOption`) and its `fileName()`.           |
-| `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names. |
-| `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                              |
+| Export                                  | Description                                                                                                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FRAMEWORK_IDS`                         | Every `framework` value, in display order.                                                                                                                                                                                |
+| `FRAMEWORKS`                            | Each framework's `label`, whether it accepts the `typescript` option (`typescriptOption`), whether it uses `output.exportType` (`exportTypeOption`) and `output.expandProps` (`expandPropsOption`), and its `fileName()`. |
+| `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names.                                                                                                 |
+| `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                                                                                                                              |
 
 ## Framework outputs
 
