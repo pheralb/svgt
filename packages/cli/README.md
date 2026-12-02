@@ -65,21 +65,21 @@ cat icon.svg | svgt --framework vue --name ArrowLeft
 
 ## Options
 
-| Option                     | Description                                                                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-f`, `--framework <name>` | Required. `react`, `svelte`, `vue`, `angular`, `astro` or `web-components`.                                                                     |
-| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                                                              |
-| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin.                                        |
-| `--js`                     | Output JavaScript instead of TypeScript. Fails with Vue and Angular, which have no TypeScript option.                                           |
-| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                                                              |
-| `--svg-prop <name=value>`  | Set an attribute on the root `<svg>`. Repeat it for more attributes. A bare `name` removes the attribute.                                       |
-| `--expand-props <pos>`     | Where to spread the props on the root `<svg>`: `start`, `end` or `none`. Defaults to `end`.                                                     |
-| `--export-type <type>`     | `default` or `directly` (`export const` / `export class`). Defaults to `default`. Fails with any framework other than React and Web Components. |
-| `--force`                  | Overwrite existing files without asking.                                                                                                        |
-| `-h`, `--help`             | Show the help.                                                                                                                                  |
-| `-v`, `--version`          | Show the version.                                                                                                                               |
+| Option                     | Description                                                                                                                                              |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-f`, `--framework <name>` | Required. `react`, `svelte`, `vue`, `angular`, `astro` or `web-components`.                                                                              |
+| `-o`, `--out <folder>`     | Folder to write the components to. Defaults to the current folder.                                                                                       |
+| `-n`, `--name <name>`      | Component name, for a single SVG only. Defaults to the file name in PascalCase, or `SvgIcon` from stdin.                                                 |
+| `--js`                     | Output JavaScript instead of TypeScript. Fails with Vue and Angular, which have no TypeScript option.                                                    |
+| `--no-dimensions`          | Remove `width` and `height` from the root `<svg>`.                                                                                                       |
+| `--svg-prop <name=value>`  | Set an attribute on the root `<svg>`. Repeat it for more attributes. A bare `name` removes the attribute.                                                |
+| `--expand-props <pos>`     | Where to spread the props on the root `<svg>`: `start`, `end` or `none`. Defaults to `end`. Fails with any framework other than React, Svelte and Astro. |
+| `--export-type <type>`     | `default` or `directly` (`export const` / `export class`). Defaults to `default`. Fails with any framework other than React and Web Components.          |
+| `--force`                  | Overwrite existing files without asking.                                                                                                                 |
+| `-h`, `--help`             | Show the help.                                                                                                                                           |
+| `-v`, `--version`          | Show the version.                                                                                                                                        |
 
-Each option maps to a `transform()` option, documented in the [`@svgt/core` README](../core/README.md#options):
+Each option maps to a `transform()` option, documented in the [`@svgt/core` README](https://github.com/pheralb/svgt/tree/main/packages/core#options). This command adds `aria-hidden="true"` to the root `<svg>`, removes its `class`, and spreads the props first, so the SVG's own attributes win over the ones passed to the component:
 
 ```bash
 svgt icon.svg -f react --svg-prop aria-hidden=true --svg-prop class --expand-props start
