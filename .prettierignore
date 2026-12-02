@@ -10,6 +10,8 @@ bun.lockb
 
 # Generated
 packages/validator/src/generated/
+packages/mcp/.xmcp/
+packages/mcp/xmcp-env.d.ts
 src/audio/
 
 # Symlink (stored as plain text on Windows)
