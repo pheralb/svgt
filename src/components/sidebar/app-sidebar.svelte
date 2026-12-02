@@ -19,6 +19,7 @@
   import BookOpenIcon from "@lucide/svelte/icons/book-open";
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
   import SquareTerminalIcon from "@lucide/svelte/icons/square-terminal";
+  import PlugIcon from "@lucide/svelte/icons/plug";
   import GithubIcon from "@/components/svgs/github-icon.svelte";
   import LogoIconAnimated from "@/components/svgs/logo-bg.svelte";
 
@@ -26,6 +27,7 @@
     { href: resolve("/"), label: "Playground", icon: CodeIcon },
     { href: resolve("/docs"), label: "Library", icon: BookOpenIcon },
     { href: resolve("/docs/cli"), label: "CLI", icon: SquareTerminalIcon },
+    { href: resolve("/docs/mcp"), label: "MCP", icon: PlugIcon },
   ];
 
   const iconSize = 18;
