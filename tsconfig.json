@@ -13,6 +13,7 @@
     "src",
     "vite.config.ts",
     "prettier.config.mjs",
+    "release.mjs",
     "eslint.config.ts"
   ]
 }

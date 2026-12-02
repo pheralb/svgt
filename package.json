@@ -18,7 +18,7 @@
     "unlink": "npm rm -g @svgt/cli",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm install --lockfile-only",
-    "release": "pnpm build:core && pnpm build:cli && pnpm build:mcp && changeset publish",
+    "release": "node release.mjs",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
