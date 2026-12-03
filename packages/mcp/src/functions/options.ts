@@ -27,6 +27,8 @@ const EXPAND_PROPS_LIST = listLabels(
 
 const LANGUAGE: Record<Framework, (typescript: boolean) => string> = {
   react: (ts) => (ts ? "tsx" : "jsx"),
+  preact: (ts) => (ts ? "tsx" : "jsx"),
+  solid: (ts) => (ts ? "tsx" : "jsx"),
   svelte: () => "svelte",
   vue: () => "vue",
   angular: () => "ts",

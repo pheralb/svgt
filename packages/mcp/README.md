@@ -73,16 +73,16 @@ Any client that supports STDIO servers can run it with the command `npx` and the
 
 Transforms SVG into a component and returns the code with the file name the framework expects, such as `ArrowLeft.tsx` for React or `arrow-left.component.ts` for Angular.
 
-| Option        | Type                                                                     | Default     |
-| ------------- | ------------------------------------------------------------------------ | ----------- |
-| `svg`         | `string`                                                                 | required    |
-| `framework`   | `react` \| `svelte` \| `vue` \| `angular` \| `astro` \| `web-components` | required    |
-| `name`        | `string`, converted to PascalCase                                        | `"SvgIcon"` |
-| `typescript`  | `boolean`, ignored by Vue and Angular                                    | `true`      |
-| `exportType`  | `default` \| `directly`, only React and Web Components                   | `"default"` |
-| `dimensions`  | `boolean`, keep `width` and `height` on the root `<svg>`                 | `true`      |
-| `expandProps` | `start` \| `end` \| `none`, only React, Svelte and Astro                 | `"end"`     |
-| `svgProps`    | `Record<string, string \| null>`, `null` removes the attribute           | —           |
+| Option        | Type                                                                                            | Default     |
+| ------------- | ----------------------------------------------------------------------------------------------- | ----------- |
+| `svg`         | `string`                                                                                        | required    |
+| `framework`   | `react` \| `preact` \| `solid` \| `svelte` \| `vue` \| `angular` \| `astro` \| `web-components` | required    |
+| `name`        | `string`, converted to PascalCase                                                               | `"SvgIcon"` |
+| `typescript`  | `boolean`, ignored by Vue and Angular                                                           | `true`      |
+| `exportType`  | `default` \| `directly`, only React, Preact, Solid and Web Components                           | `"default"` |
+| `dimensions`  | `boolean`, keep `width` and `height` on the root `<svg>`                                        | `true`      |
+| `expandProps` | `start` \| `end` \| `none`, only React, Preact, Solid, Svelte and Astro                         | `"end"`     |
+| `svgProps`    | `Record<string, string \| null>`, `null` removes the attribute                                  | —           |
 
 ### `transform-svg-files`
 
