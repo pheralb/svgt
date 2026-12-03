@@ -30,6 +30,14 @@
       "types": "./dist/react.d.ts",
       "default": "./dist/react.js"
     },
+    "./preact": {
+      "types": "./dist/preact.d.ts",
+      "default": "./dist/preact.js"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "default": "./dist/solid.js"
+    },
     "./svelte": {
       "types": "./dist/svelte.d.ts",
       "default": "./dist/svelte.js"
