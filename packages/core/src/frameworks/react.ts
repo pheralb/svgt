@@ -2,9 +2,10 @@ import type { SVGProps } from "react";
 import type { SvgAttribute } from "../parser";
 
 import { printSvg } from "../printer";
-import { toCamelCase } from "../utils/case";
-import { RAW_TEXT_ELEMENTS } from "../utils/template";
 import { hasPropsSpread } from "../customizers/expand-props";
+
+import { toCamelCase } from "../utils/case";
+import { jsxAttribute, jsxComponent, jsxText } from "../utils/jsx";
 import { resolveOptions, type TransformOptions } from "../utils/options";
 
 type ReactSvgAttribute = keyof SVGProps<SVGSVGElement>;
@@ -50,22 +51,15 @@ const reactAttribute = (
   if (NUMERIC_PROPS.has(prop as ReactSvgAttribute) && /^-?\d+$/.test(value)) {
     return `${prop}={${value}}`;
   }
-  return /["\\&\n{}]/.test(value)
-    ? `${prop}={${JSON.stringify(value)}}`
-    : `${prop}="${value}"`;
+  return jsxAttribute(prop, value);
 };
-
-const reactText = (value: string, parent: { name: string }): string =>
-  RAW_TEXT_ELEMENTS.has(parent.name)
-    ? `{${JSON.stringify(value)}}`
-    : value.replace(/[{}<>&]/g, (char) => `{${JSON.stringify(char)}}`);
 
 /** Convert an SVG string into a React component. */
 export const transform = (svg: string, options?: TransformOptions): string => {
   const { root, name, typescript, exportType } = resolveOptions(svg, options);
   const markup = printSvg(root, {
     attribute: (attribute) => reactAttribute(attribute, typescript),
-    text: reactText,
+    text: jsxText,
     spread: "{...props}",
     indent: 1,
   });
@@ -75,24 +69,22 @@ export const transform = (svg: string, options?: TransformOptions): string => {
     markup.includes(" as CSSProperties}") && "CSSProperties",
     spread && "SVGProps",
   ].filter(Boolean);
-  const header =
-    typescript && types.length
-      ? `import type { ${types.join(", ")} } from "react";\n\n`
-      : "";
-  const props = !spread
+  const params = !spread
     ? ""
     : typescript
       ? "props: SVGProps<SVGSVGElement>"
       : "props";
 
-  const component = `const ${name} = (${props}) => (
-${markup}
-);
-`;
-
-  return exportType === "directly"
-    ? `${header}export ${component}`
-    : `${header}${component}\nexport default ${name};\n`;
+  return jsxComponent({
+    name,
+    markup,
+    params,
+    imports:
+      typescript && types.length
+        ? [`import type { ${types.join(", ")} } from "react";`]
+        : [],
+    exportType,
+  });
 };
 
 export type { TransformOptions } from "../utils/options";

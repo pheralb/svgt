@@ -1,16 +1,25 @@
 import { toKebabCase, toPascalCase } from "../utils/case";
 
 export type Framework =
-  "react" | "svelte" | "vue" | "angular" | "astro" | "web-components";
+  | "react"
+  | "preact"
+  | "solid"
+  | "svelte"
+  | "vue"
+  | "angular"
+  | "astro"
+  | "web-components";
 
 /** Frameworks whose output does not depend on the `typescript` option. */
 export type TypeScriptAgnosticFramework = "angular" | "vue";
 
 /** Frameworks whose output depends on the `exportType` option. */
-export type ExportTypeFramework = "react" | "web-components";
+export type ExportTypeFramework =
+  "react" | "preact" | "solid" | "web-components";
 
 /** Frameworks whose output depends on the `expandProps` option. */
-export type ExpandPropsFramework = "react" | "svelte" | "astro";
+export type ExpandPropsFramework =
+  "react" | "preact" | "solid" | "svelte" | "astro";
 
 export interface FrameworkInfo<F extends Framework = Framework> {
   /** Display name, such as `"Web Components"`. */
@@ -28,6 +37,20 @@ export interface FrameworkInfo<F extends Framework = Framework> {
 export const FRAMEWORKS: { readonly [F in Framework]: FrameworkInfo<F> } = {
   react: {
     label: "React",
+    typescriptOption: true,
+    exportTypeOption: true,
+    expandPropsOption: true,
+    fileName: (name, typescript) => `${name}.${typescript ? "tsx" : "jsx"}`,
+  },
+  preact: {
+    label: "Preact",
+    typescriptOption: true,
+    exportTypeOption: true,
+    expandPropsOption: true,
+    fileName: (name, typescript) => `${name}.${typescript ? "tsx" : "jsx"}`,
+  },
+  solid: {
+    label: "Solid",
     typescriptOption: true,
     exportTypeOption: true,
     expandPropsOption: true,
