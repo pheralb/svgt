@@ -11,6 +11,8 @@ describe("FRAMEWORK_IDS", () => {
   test("lists every framework", () => {
     expect(FRAMEWORK_IDS).toEqual([
       "react",
+      "preact",
+      "solid",
       "svelte",
       "vue",
       "angular",
@@ -23,6 +25,8 @@ describe("FRAMEWORK_IDS", () => {
 describe("FRAMEWORKS", () => {
   test.for([
     ["react", true],
+    ["preact", true],
+    ["solid", true],
     ["svelte", true],
     ["vue", false],
     ["angular", false],
@@ -37,6 +41,8 @@ describe("FRAMEWORKS", () => {
 
   test.for([
     ["react", true],
+    ["preact", true],
+    ["solid", true],
     ["svelte", false],
     ["vue", false],
     ["angular", false],
@@ -51,6 +57,8 @@ describe("FRAMEWORKS", () => {
 
   test.for([
     ["react", true],
+    ["preact", true],
+    ["solid", true],
     ["svelte", true],
     ["vue", false],
     ["angular", false],
@@ -68,6 +76,10 @@ describe("fileName", () => {
   test.for([
     ["react", true, "HouseIcon.tsx"],
     ["react", false, "HouseIcon.jsx"],
+    ["preact", true, "HouseIcon.tsx"],
+    ["preact", false, "HouseIcon.jsx"],
+    ["solid", true, "HouseIcon.tsx"],
+    ["solid", false, "HouseIcon.jsx"],
     ["svelte", true, "HouseIcon.svelte"],
     ["svelte", false, "HouseIcon.svelte"],
     ["vue", true, "HouseIcon.vue"],

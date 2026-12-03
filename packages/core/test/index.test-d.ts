@@ -11,6 +11,10 @@ describe("FrameworkOptions", () => {
   test("only frameworks that emit JS or TS take the typescript option", () => {
     expectTypeOf<FrameworkOptions<"react">>().toEqualTypeOf<TransformOptions>();
     expectTypeOf<
+      FrameworkOptions<"preact">
+    >().toEqualTypeOf<TransformOptions>();
+    expectTypeOf<FrameworkOptions<"solid">>().toEqualTypeOf<TransformOptions>();
+    expectTypeOf<
       FrameworkOptions<"svelte">
     >().toEqualTypeOf<TransformOptions>();
     expectTypeOf<FrameworkOptions<"astro">>().toEqualTypeOf<TransformOptions>();
