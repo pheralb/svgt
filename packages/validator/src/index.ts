@@ -3,7 +3,9 @@ import type { Validation, Validator } from "./utils/shared";
 
 import { validateVue } from "./validate/vue";
 import { validateReact } from "./validate/react";
+import { validateSolid } from "./validate/solid";
 import { validateAstro } from "./validate/astro";
+import { validatePreact } from "./validate/preact";
 import { validateSvelte } from "./validate/svelte";
 import { validateAngular } from "./validate/angular";
 import { validateWebComponents } from "./validate/web-components";
@@ -13,6 +15,8 @@ export type { ToolVersion, Validation } from "./utils/shared";
 
 const validators: Record<Framework, Validator> = {
   react: validateReact,
+  preact: validatePreact,
+  solid: validateSolid,
   svelte: validateSvelte,
   vue: validateVue,
   angular: validateAngular,

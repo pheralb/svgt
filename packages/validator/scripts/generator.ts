@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import ts from "typescript";
 import { createRequire } from "node:module";
@@ -7,15 +7,15 @@ import { fileURLToPath } from "node:url";
 
 export const root: string = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+/** Reads `package.json` from `node_modules`: some packages do not export it. */
 export const packageVersion = (name: string): string => {
   const require = createRequire(join(root, "package.json"));
-  return (
-    JSON.parse(
-      readFileSync(require.resolve(`${name}/package.json`), "utf8"),
-    ) as {
-      version: string;
-    }
-  ).version;
+  const file = (require.resolve.paths(name) ?? [])
+    .map((directory) => join(directory, name, "package.json"))
+    .find((candidate) => existsSync(candidate));
+  if (!file) throw new Error(`Cannot find package ${name}`);
+  return (JSON.parse(readFileSync(file, "utf8")) as { version: string })
+    .version;
 };
 
 export interface TypeInspector {

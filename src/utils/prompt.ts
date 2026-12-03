@@ -2,7 +2,8 @@ import type { DocsPage } from "@/utils/docs";
 
 type PromptBuilder = (docsUrl: string) => string;
 
-const FRAMEWORKS = "React, Svelte, Vue, Angular, Astro or Web Components";
+const FRAMEWORKS =
+  "React, Preact, Solid, Svelte, Vue, Angular, Astro or Web Components";
 
 const prompts: Record<DocsPage, PromptBuilder> = {
   index: (docsUrl) =>
