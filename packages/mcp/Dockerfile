@@ -6,8 +6,7 @@ WORKDIR /app
 COPY . .
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --store-dir /pnpm/store --filter "@svgt/mcp..."
-# xmcp bakes host and port into dist/http.js
-RUN MCP_HOST=0.0.0.0 MCP_PORT=3001 pnpm --filter "@svgt/mcp..." run build
+RUN MCP_HOST=0.0.0.0 MCP_PORT=3001 MCP_ENDPOINT=/ pnpm --filter "@svgt/mcp..." run build
 
 # dist/http.js
 FROM node:24-alpine AS runtime

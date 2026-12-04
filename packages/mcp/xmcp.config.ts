@@ -4,6 +4,7 @@ const config: XmcpConfig = {
   http: {
     host: process.env.MCP_HOST ?? "127.0.0.1",
     port: Number(process.env.MCP_PORT ?? 3001),
+    endpoint: process.env.MCP_ENDPOINT ?? "/mcp",
   },
   stdio: true,
   paths: {
