@@ -67,6 +67,26 @@ Add it to `.vscode/mcp.json` in your workspace. VS Code uses `servers` instead o
 
 Any client that supports STDIO servers can run it with the command `npx` and the arguments `-y @svgt/mcp`.
 
+## Remote server
+
+A hosted server runs at `https://svgt.pheralb.dev/mcp` over Streamable HTTP.
+
+```bash
+claude mcp add --transport http svgt https://svgt.pheralb.dev/mcp
+```
+
+In clients configured with JSON, such as Cursor, use `url` instead of `command` and `args` (VS Code also needs `"type": "http"`):
+
+```json
+{
+  "mcpServers": {
+    "svgt": {
+      "url": "https://svgt.pheralb.dev/mcp"
+    }
+  }
+}
+```
+
 ## Tools
 
 ### `transform-svg`
@@ -87,6 +107,8 @@ Transforms SVG into a component and returns the code with the file name the fram
 ### `transform-svg-files`
 
 Reads `.svg` files or folders from disk and writes one component per file to `outDir`, or returns the code when `outDir` is omitted.
+
+> Only available with the local server (`npx -y @svgt/mcp`). The [remote server](#remote-server) can't read your files, so use `transform-svg` with the SVG markup instead.
 
 It accepts the same options as `transform-svg` except `svg`, plus:
 
