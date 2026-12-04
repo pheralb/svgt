@@ -9,6 +9,7 @@
 
   import XIcon from "@lucide/svelte/icons/x";
   import EraserIcon from "@lucide/svelte/icons/eraser";
+  import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
   import FileUpIcon from "@lucide/svelte/icons/file-up";
   import GitCompareArrowsIcon from "@lucide/svelte/icons/git-compare-arrows";
 
@@ -24,7 +25,6 @@
 
   const dragging = $derived(dragDepth > 0);
 
-  // Falls back to the original when SVGO is turned off:
   const showOptimized = $derived(
     playground.optimize && playground.showOptimized,
   );
@@ -77,16 +77,24 @@
   };
 </script>
 
-{#snippet thumbnail(svg: string, alt: string, title: string)}
+{#snippet thumbnail(svg: string, alt: string, label: string)}
   {@const light = svgPreview(svg, "light")}
   {@const dark = svgPreview(svg, "dark")}
-  <img src={light.src} {alt} {title} class="size-8 p-1 dark:hidden" />
-  <img
-    src={dark.src}
-    {alt}
-    {title}
-    class={cn("hidden size-8 p-1 dark:block", dark.invert && "invert")}
-  />
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      {#snippet render({ props })}
+        <span {...props}>
+          <img src={light.src} {alt} class="size-8 p-1 dark:hidden" />
+          <img
+            src={dark.src}
+            {alt}
+            class={cn("hidden size-8 p-1 dark:block", dark.invert && "invert")}
+          />
+        </span>
+      {/snippet}
+    </Tooltip.Trigger>
+    <Tooltip.Content>{label}</Tooltip.Content>
+  </Tooltip.Root>
 {/snippet}
 
 <svelte:window
@@ -211,17 +219,22 @@
         <Tooltip.Content>Component name</Tooltip.Content>
       </Tooltip.Root>
     </div>
-    <div class="flex shrink-0 items-center gap-1.5">
+    <div class="flex shrink-0 items-center gap-0.5">
       {@render thumbnail(
         playground.svg.current,
         "Original preview",
-        "Original",
+        "Before: original SVG",
       )}
       {#if playground.optimizedSvg !== null}
+        <ChevronRightIcon
+          aria-hidden="true"
+          size={14}
+          class="text-neutral-400 dark:text-neutral-500"
+        />
         {@render thumbnail(
           playground.optimizedSvg,
           "Optimized preview",
-          "Optimized with SVGO",
+          "After: optimized with SVGO",
         )}
       {/if}
     </div>

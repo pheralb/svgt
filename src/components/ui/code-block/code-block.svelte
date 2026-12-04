@@ -24,8 +24,9 @@
     ...rest
   }: Props = $props();
 
-  const html = $derived(highlight(code, lang));
-  const lines = $derived(code.split("\n"));
+  const shown = $derived(readonly ? code.replace(/\n$/, "") : code);
+  const html = $derived(highlight(shown, lang));
+  const lines = $derived(shown.split("\n"));
   const wrap = "whitespace-pre-wrap wrap-anywhere";
   const codeInset = $derived(lineNumbers ? "left-12" : "left-4");
 </script>
@@ -69,7 +70,7 @@
         <!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by the highlighter -->
         {@html html}
       {:else}
-        <pre><code>{code}</code></pre>
+        <pre><code>{shown}</code></pre>
       {/if}
     </div>
 

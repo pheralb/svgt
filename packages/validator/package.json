@@ -24,14 +24,17 @@
     "@astrojs/compiler": "4.0.0",
     "@jridgewell/trace-mapping": "0.3.31",
     "@oxc-parser/binding-wasm32-wasip1": "0.160.0",
+    "@svgt/core": "workspace:*",
     "@vue/compiler-sfc": "3.5.46",
     "oxc-parser": "0.160.0",
-    "svelte": "catalog:",
-    "@svgt/core": "workspace:*"
+    "svelte": "catalog:"
   },
   "devDependencies": {
+    "@solidjs/web": "2.0.4",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "preact": "11.2.0",
+    "solid-js": "2.0.4",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"

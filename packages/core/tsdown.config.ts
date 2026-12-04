@@ -5,6 +5,8 @@ const config: UserConfig = defineConfig({
     index: "src/index.ts",
     frameworks: "src/frameworks/index.ts",
     react: "src/frameworks/react.ts",
+    preact: "src/frameworks/preact.ts",
+    solid: "src/frameworks/solid.ts",
     svelte: "src/frameworks/svelte.ts",
     vue: "src/frameworks/vue.ts",
     angular: "src/frameworks/angular.ts",

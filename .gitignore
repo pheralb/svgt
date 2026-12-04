@@ -42,3 +42,7 @@ AGENTS.md
 # Tests
 coverage
 .vitest
+
+# xmcp
+.xmcp
+xmcp-env.d.ts

@@ -1,0 +1,47 @@
+{
+  "name": "@svgt/mcp",
+  "version": "0.0.0",
+  "description": "An MCP server to transform SVG into frontend components.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pheralb/svgt.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/pheralb/svgt#readme",
+  "bugs": {
+    "url": "https://github.com/pheralb/svgt/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/stdio.js",
+  "bin": {
+    "svgt-mcp": "./dist/stdio.js"
+  },
+  "scripts": {
+    "build": "xmcp build",
+    "dev": "xmcp dev",
+    "start-http": "node dist/http.js",
+    "start-stdio": "node dist/stdio.js",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "svg",
+    "mcp",
+    "component",
+    "frontend"
+  ],
+  "devDependencies": {
+    "@svgt/core": "workspace:*",
+    "@types/node": "catalog:",
+    "@xmcp-dev/compiler": "1.13.4",
+    "typescript": "catalog:",
+    "xmcp": "1.13.4",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

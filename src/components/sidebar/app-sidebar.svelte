@@ -19,6 +19,8 @@
   import BookOpenIcon from "@lucide/svelte/icons/book-open";
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
   import SquareTerminalIcon from "@lucide/svelte/icons/square-terminal";
+
+  import McpIcon from "@/components/svgs/mcp-icon.svelte";
   import GithubIcon from "@/components/svgs/github-icon.svelte";
   import LogoIconAnimated from "@/components/svgs/logo-bg.svelte";
 
@@ -26,6 +28,7 @@
     { href: resolve("/"), label: "Playground", icon: CodeIcon },
     { href: resolve("/docs"), label: "Library", icon: BookOpenIcon },
     { href: resolve("/docs/cli"), label: "CLI", icon: SquareTerminalIcon },
+    { href: resolve("/docs/mcp"), label: "MCP", icon: McpIcon },
   ];
 
   const iconSize = 18;
@@ -76,7 +79,12 @@
       >
         {#snippet render({ props })}
           <a {...props} href={link.href}>
-            <link.icon size={iconSize} aria-hidden="true" />
+            <link.icon
+              size={iconSize}
+              aria-hidden="true"
+              width={iconSize}
+              height={iconSize}
+            />
           </a>
         {/snippet}
       </Tooltip.Trigger>

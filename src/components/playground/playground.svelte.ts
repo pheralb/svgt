@@ -62,7 +62,7 @@ export class Playground {
   svgInput = $state("");
   nameInput = $state("");
   readonly svg = new Debounced(INITIAL_SVG);
-  readonly name = new Debounced(INITIAL_NAME);
+  readonly name = new Debounced(INITIAL_NAME, 1000);
 
   framework = $state<Framework>("react");
   typescript = $state(true);
@@ -79,22 +79,18 @@ export class Playground {
   validationTime = $state<number | null>(null);
   tools = $state.raw<ToolVersion[]>([]);
 
-  readonly typing = $derived(
-    this.svgInput !== this.svg.current || this.nameInput !== this.name.current,
-  );
+  readonly #svgProps = new Debounced<SvgProps>({});
 
   readonly typescriptOption = $derived(
     FRAMEWORKS[this.framework].typescriptOption,
   );
 
   readonly expandPropsOption = $derived(
-    this.framework === "react" ||
-      this.framework === "svelte" ||
-      this.framework === "astro",
+    FRAMEWORKS[this.framework].expandPropsOption,
   );
 
   readonly exportTypeOption = $derived(
-    this.framework === "react" || this.framework === "web-components",
+    FRAMEWORKS[this.framework].exportTypeOption,
   );
 
   readonly typescriptShown = $derived(
@@ -109,6 +105,13 @@ export class Playground {
     ),
   );
 
+  readonly typing = $derived(
+    this.svgInput !== this.svg.current ||
+      this.nameInput !== this.name.current ||
+      JSON.stringify(this.svgPropsOption) !==
+        JSON.stringify(this.#svgProps.current),
+  );
+
   readonly result: Result = $derived.by(() => {
     const start = performance.now();
     try {
@@ -117,7 +120,7 @@ export class Playground {
         output: {
           name: this.name.current,
           dimensions: this.dimensions,
-          svgProps: this.svgPropsOption,
+          svgProps: this.#svgProps.current,
           expandProps: this.expandProps,
           exportType: this.exportType,
         },
@@ -158,6 +161,7 @@ export class Playground {
   constructor(initial?: PlaygroundState) {
     const { settings = {}, svg = null } = initial ?? {};
     this.#applySettings(settings);
+    this.#svgProps.flush(this.svgPropsOption);
     const saved = svg ?? { svg: INITIAL_SVG, name: INITIAL_NAME };
     this.#restoreSvg(saved.svg, saved.name);
 
@@ -180,6 +184,16 @@ export class Playground {
 
     $effect(() => {
       playgroundSettings.write(this.settings);
+    });
+
+    $effect(() => {
+      const props = this.svgPropsOption;
+      untrack(() => {
+        const unchanged =
+          JSON.stringify(props) === JSON.stringify(this.#svgProps.current);
+        if (unchanged) this.#svgProps.flush(this.#svgProps.current);
+        else this.#svgProps.set(props);
+      });
     });
 
     $effect(() => {

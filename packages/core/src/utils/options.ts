@@ -9,7 +9,7 @@ import type {
 import { toPascalCase } from "./case";
 
 /**
- * How a React or Web Components component is exported:
+ * How a React, Preact, Solid or Web Components component is exported:
  * `"default"` (`export default SvgIcon;`) or `"directly"` (`export const SvgIcon = ...`, `export class SvgIcon ...`).
  */
 export type ExportType = "default" | "directly";
@@ -20,7 +20,7 @@ const EXPORT_TYPES: readonly ExportType[] = ["default", "directly"];
 export interface OutputOptions extends CustomizerOptions {
   /** Component name. Converted to PascalCase. @default "SvgIcon" */
   name?: string;
-  /** How the component is exported. Only React and Web Components use it. @default "default" */
+  /** How the component is exported. Only React, Preact, Solid and Web Components use it. @default "default" */
   exportType?: ExportType;
 }
 

@@ -7,6 +7,8 @@ const TOOLS = {
   "@vue/compiler-sfc": "@vue/compiler-sfc",
   "@astrojs/compiler": "@astrojs/compiler",
   "@types/react": "@types/react",
+  preact: "preact",
+  "@solidjs/web": "@solidjs/web",
   "svelte/elements": "svelte",
 };
 

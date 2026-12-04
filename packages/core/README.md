@@ -1,6 +1,6 @@
 # svgt
 
-A zero-dependency library to transform SVG into components for React, Svelte, Vue, Angular, Astro and Web Components.
+A zero-dependency library to transform SVG into frontend components.
 
 ## Installation
 
@@ -33,6 +33,8 @@ transform(svg, { output: { name: "ArrowLeft" } });
 | Framework      | `framework` value  | Entry point                 |
 | -------------- | ------------------ | --------------------------- |
 | React          | `"react"`          | `@svgt/core/react`          |
+| Preact         | `"preact"`         | `@svgt/core/preact`         |
+| Solid          | `"solid"`          | `@svgt/core/solid`          |
 | Svelte         | `"svelte"`         | `@svgt/core/svelte`         |
 | Vue            | `"vue"`            | `@svgt/core/vue`            |
 | Angular        | `"angular"`        | `@svgt/core/angular`        |
@@ -51,21 +53,23 @@ import {
   isFramework,
 } from "@svgt/core/frameworks";
 
-FRAMEWORK_IDS; // ["react", "svelte", "vue", ...]
+FRAMEWORK_IDS; // ["react", "preact", "solid", ...]
 FRAMEWORKS.vue.label; // "Vue"
 FRAMEWORKS.vue.typescriptOption; // false
+FRAMEWORKS.react.exportTypeOption; // true
+FRAMEWORKS.vue.expandPropsOption; // false
 
 fileName("react", "arrow-left"); // "ArrowLeft.tsx (tsx)"
 fileName("react", "arrow-left", false); // "ArrowLeft.jsx (jsx)"
 fileName("angular", "ArrowLeft"); // "arrow-left.component.ts"
 ```
 
-| Export                                  | Description                                                                                                               |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `FRAMEWORK_IDS`                         | Every `framework` value, in display order.                                                                                |
-| `FRAMEWORKS`                            | Each framework's `label`, whether it accepts the `typescript` option (`typescriptOption`) and its `fileName()`.           |
-| `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names. |
-| `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                              |
+| Export                                  | Description                                                                                                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FRAMEWORK_IDS`                         | Every `framework` value, in display order.                                                                                                                                                                                |
+| `FRAMEWORKS`                            | Each framework's `label`, whether it accepts the `typescript` option (`typescriptOption`), whether it uses `output.exportType` (`exportTypeOption`) and `output.expandProps` (`expandPropsOption`), and its `fileName()`. |
+| `fileName(framework, name, typescript)` | File name for a component, with `name` in PascalCase first. `typescript` defaults to `true`. The CLI uses the same names.                                                                                                 |
+| `isFramework(value)`                    | Whether a string is a `framework` value. Narrows it to the `Framework` type.                                                                                                                                              |
 
 ## Framework outputs
 
@@ -77,6 +81,34 @@ A function component that spreads `props` onto the `<svg>`. Attributes become JS
 import type { SVGProps } from "react";
 
 const SvgIcon = (props: SVGProps<SVGSVGElement>) => (
+  /// <svg ...props></svg>
+);
+
+export default SvgIcon;
+```
+
+### Preact
+
+A function component that spreads `props` onto the `<svg>`. Attributes keep their SVG names (`class`, `stroke-width`), because Preact sets them as written: `strokeWidth` only works with `preact/compat`. Inline `style` stays a string. `xlink:href` becomes `href`, and `tabindex` and numeric `aria-*` values are printed as numbers, as Preact's types expect.
+
+```tsx
+import type { SVGAttributes } from "preact";
+
+const SvgIcon = (props: SVGAttributes<SVGSVGElement>) => (
+  /// <svg ...props></svg>
+);
+
+export default SvgIcon;
+```
+
+### Solid
+
+A Solid 2 function component that spreads `props` onto the `<svg>`, which keeps them reactive. Attributes keep their SVG names (`class`, `stroke-width`, `viewBox`) and inline `style` stays a string. Solid's types declare no `xlink:*` or `xml:*` attributes, so `xlink:href` becomes `href`, `xml:lang` becomes `lang` and the rest are dropped.
+
+```tsx
+import type { ComponentProps } from "@solidjs/web";
+
+const SvgIcon = (props: ComponentProps<"svg">) => (
   /// <svg ...props></svg>
 );
 
@@ -200,15 +232,15 @@ transform(svg, "react", {
 });
 ```
 
-| Option               | Type                                            | Default     | Frameworks                           |
-| -------------------- | ----------------------------------------------- | ----------- | ------------------------------------ |
-| `typescript`         | `boolean`                                       | `true`      | React, Svelte, Astro, Web Components |
-| `output.name`        | `string`                                        | `"SvgIcon"` | React, Angular, Web Components       |
-| `output.exportType`  | `"default"` or `"directly"`                     | `"default"` | React, Web Components                |
-| `output.dimensions`  | `boolean`                                       | `true`      | All                                  |
-| `output.svgProps`    | `Record<string, string>`, with `null` to remove | `{}`        | All                                  |
-| `output.expandProps` | `"start"`, `"end"` or `false`                   | `"end"`     | React, Svelte, Astro                 |
-| `preTransform`       | `(svg: string) => string`                       | —           | All                                  |
+| Option               | Type                                            | Default     | Frameworks                                          |
+| -------------------- | ----------------------------------------------- | ----------- | --------------------------------------------------- |
+| `typescript`         | `boolean`                                       | `true`      | React, Preact, Solid, Svelte, Astro, Web Components |
+| `output.name`        | `string`                                        | `"SvgIcon"` | React, Preact, Solid, Angular, Web Components       |
+| `output.exportType`  | `"default"` or `"directly"`                     | `"default"` | React, Preact, Solid, Web Components                |
+| `output.dimensions`  | `boolean`                                       | `true`      | All                                                 |
+| `output.svgProps`    | `Record<string, string>`, with `null` to remove | `{}`        | All                                                 |
+| `output.expandProps` | `"start"`, `"end"` or `false`                   | `"end"`     | React, Preact, Solid, Svelte, Astro                 |
+| `preTransform`       | `(svg: string) => string`                       | —           | All                                                 |
 
 ### TypeScript
 
@@ -228,7 +260,7 @@ transform(svg, "react", { typescript: false });
 transform(svg, "angular", { output: { name: "ArrowLeft" } });
 ```
 
-- **React**: the component is `ArrowLeft`.
+- **React**, **Preact** and **Solid**: the component is `ArrowLeft`.
 - **Angular**: the class is `ArrowLeftComponent` (the suffix is not added twice) and the selector is `arrow-left`.
 - **Web Components**: the class is `ArrowLeft` and the tag is `arrow-left`. Custom element names need a hyphen, so a one-word name like `Arrow` gets the tag `svg-arrow`.
 
@@ -236,10 +268,10 @@ transform(svg, "angular", { output: { name: "ArrowLeft" } });
 
 ### Export type
 
-`output.exportType` sets how the component is exported, in React and Web Components:
+`output.exportType` sets how the component is exported, in React, Preact, Solid and Web Components:
 
 - `"default"` (default): `export default ArrowLeft;` at the end.
-- `"directly"`: on the declaration, as `export const ArrowLeft = (props) => ...` in React and `export class ArrowLeft extends HTMLElement` in Web Components. Import it with `import { ArrowLeft } from "./ArrowLeft"`.
+- `"directly"`: on the declaration, as `export const ArrowLeft = (props) => ...` in React, Preact and Solid, and `export class ArrowLeft extends HTMLElement` in Web Components. Import it with `import { ArrowLeft } from "./ArrowLeft"`.
 
 ```ts
 transform(svg, "react", {

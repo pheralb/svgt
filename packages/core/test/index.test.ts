@@ -12,13 +12,17 @@ import {
 import { FRAMEWORK_IDS } from "../src/frameworks";
 import { transform as vue } from "../src/frameworks/vue";
 import { transform as react } from "../src/frameworks/react";
+import { transform as solid } from "../src/frameworks/solid";
 import { transform as astro } from "../src/frameworks/astro";
+import { transform as preact } from "../src/frameworks/preact";
 import { transform as svelte } from "../src/frameworks/svelte";
 import { transform as angular } from "../src/frameworks/angular";
 import { transform as webComponents } from "../src/frameworks/web-components";
 
 const transformers = {
   react,
+  preact,
+  solid,
   svelte,
   vue,
   angular,
@@ -42,8 +46,8 @@ describe("transform", () => {
   });
 
   test("throws for an unknown framework", () => {
-    expect(() => transform(ICON, "solid" as Framework)).toThrow(
-      '[svgt] Unknown framework "solid"',
+    expect(() => transform(ICON, "qwik" as Framework)).toThrow(
+      '[svgt] Unknown framework "qwik"',
     );
   });
 

@@ -2,7 +2,8 @@ import type { DocsPage } from "@/utils/docs";
 
 type PromptBuilder = (docsUrl: string) => string;
 
-const FRAMEWORKS = "React, Svelte, Vue, Angular, Astro or Web Components";
+const FRAMEWORKS =
+  "React, Preact, Solid, Svelte, Vue, Angular, Astro or Web Components";
 
 const prompts: Record<DocsPage, PromptBuilder> = {
   index: (docsUrl) =>
@@ -25,6 +26,17 @@ const prompts: Record<DocsPage, PromptBuilder> = {
       `3. Find which framework this project uses (${FRAMEWORKS}), whether it uses TypeScript, and the folder where its components live. If any of that is unclear, ask me.`,
       "4. Ask me which SVG files or folders to convert, then run npx @svgt/cli with --framework, --out and the options that match the project (add --js for a JavaScript project).",
       "5. Don't pass --force: existing files are skipped without a terminal. Tell me which files were skipped and ask before overwriting them.",
+      "6. Report the components it wrote and any SVG that failed to parse.",
+    ].join("\n"),
+  mcp: (docsUrl) =>
+    [
+      "Add the svgt MCP server so you can turn SVG into components.",
+      "",
+      `1. Read ${docsUrl} for its tools and options, and follow it over what you remember about svgt.`,
+      "2. Check that Node.js is v22.13 or later. If it isn't, stop and tell me.",
+      "3. Add the server to the MCP client you run in, over STDIO with npx -y @svgt/mcp. If you don't know how to configure your client, ask me.",
+      `4. Find which framework this project uses (${FRAMEWORKS}), whether it uses TypeScript, and the folder where its components live. If any of that is unclear, ask me.`,
+      "5. To convert SVG files, call transform-svg-files with absolute paths and an outDir. Don't set force: tell me which files were skipped and ask before overwriting them.",
       "6. Report the components it wrote and any SVG that failed to parse.",
     ].join("\n"),
 };

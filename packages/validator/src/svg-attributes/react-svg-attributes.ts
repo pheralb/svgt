@@ -4,54 +4,7 @@ import {
   REACT_SVG_ELEMENTS,
 } from "../generated/react-svg-attributes";
 import { suggest } from "../suggest";
-
-interface Node {
-  type: string;
-  start: number;
-  end: number;
-  [key: string]: unknown;
-}
-
-interface JsxIdentifier extends Node {
-  type: "JSXIdentifier";
-  name: string;
-}
-
-interface JsxNamespacedName extends Node {
-  type: "JSXNamespacedName";
-  namespace: JsxIdentifier;
-  name: JsxIdentifier;
-}
-
-/** Element names can also be member expressions (`<Foo.Bar>`): skipped. */
-type JsxName = JsxIdentifier | JsxNamespacedName | Node;
-
-const isNode = (value: unknown): value is Node =>
-  typeof value === "object" &&
-  value !== null &&
-  typeof (value as { type?: unknown }).type === "string";
-
-/** Visit every node of an ESTree-like AST. */
-const walk = (node: Node, visit: (node: Node) => void): void => {
-  visit(node);
-  for (const value of Object.values(node)) {
-    if (Array.isArray(value)) {
-      for (const item of value) if (isNode(item)) walk(item, visit);
-    } else if (isNode(value)) {
-      walk(value, visit);
-    }
-  }
-};
-
-/** `viewBox`, or `xlink:href` for namespaced names. */
-const attributeName = (name: JsxIdentifier | JsxNamespacedName): string =>
-  name.type === "JSXNamespacedName"
-    ? `${name.namespace.name}:${name.name.name}`
-    : name.name;
-
-/** `stroke-width` → `strokeWidth`. */
-const camelCase = (name: string) =>
-  name.replace(/[-:]([a-z])/g, (_, char: string) => char.toUpperCase());
+import { camelCase, isDataOrAria, isUncheckedName, jsxElements } from "./jsx";
 
 /** `program`: the AST returned by oxc-parser for `code`. */
 export const checkReactSvgAttributes = (
@@ -59,32 +12,19 @@ export const checkReactSvgAttributes = (
   code: string,
 ): Diagnostic[] => {
   const diagnostics: Diagnostic[] = [];
-  if (!isNode(program)) return diagnostics;
 
-  walk(program, (node) => {
-    if (node.type !== "JSXOpeningElement") return;
-    const elementName = node.name as JsxName;
-    if (elementName.type !== "JSXIdentifier") return;
-    const element = (elementName as JsxIdentifier).name;
+  for (const { name: element, attributes } of jsxElements(program)) {
     const propsType = REACT_SVG_ELEMENTS.get(element);
-    if (!propsType) return;
+    if (!propsType) continue;
 
-    for (const attribute of node.attributes as Node[]) {
-      if (attribute.type !== "JSXAttribute") continue; // spreads
-      const name = attributeName(
-        attribute.name as JsxIdentifier | JsxNamespacedName,
-      );
+    for (const { name, offset } of attributes) {
       if (REACT_SVG_ATTRIBUTES.has(name)) continue;
-      const position = positionAt(code, attribute.start);
+      const position = positionAt(code, offset);
 
-      if (name.includes("-") && !name.includes(":")) {
+      if (isUncheckedName(name)) {
         // Allowed by TypeScript, but React expects the camelCase prop:
         const camel = camelCase(name);
-        if (
-          !name.startsWith("data-") &&
-          !name.startsWith("aria-") &&
-          REACT_SVG_ATTRIBUTES.has(camel)
-        ) {
+        if (!isDataOrAria(name) && REACT_SVG_ATTRIBUTES.has(camel)) {
           diagnostics.push({
             message: `React expects '${camel}' instead of '${name}' on <${element}>.`,
             category: "warning",
@@ -105,7 +45,7 @@ export const checkReactSvgAttributes = (
         ...position,
       });
     }
-  });
+  }
 
   return diagnostics;
 };

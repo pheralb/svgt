@@ -11,6 +11,8 @@ describe("FRAMEWORK_IDS", () => {
   test("lists every framework", () => {
     expect(FRAMEWORK_IDS).toEqual([
       "react",
+      "preact",
+      "solid",
       "svelte",
       "vue",
       "angular",
@@ -23,6 +25,8 @@ describe("FRAMEWORK_IDS", () => {
 describe("FRAMEWORKS", () => {
   test.for([
     ["react", true],
+    ["preact", true],
+    ["solid", true],
     ["svelte", true],
     ["vue", false],
     ["angular", false],
@@ -34,12 +38,48 @@ describe("FRAMEWORKS", () => {
       expect(FRAMEWORKS[framework].typescriptOption).toBe(expected);
     },
   );
+
+  test.for([
+    ["react", true],
+    ["preact", true],
+    ["solid", true],
+    ["svelte", false],
+    ["vue", false],
+    ["angular", false],
+    ["astro", false],
+    ["web-components", true],
+  ] satisfies [Framework, boolean][])(
+    "%s uses the exportType option: %s",
+    ([framework, expected]) => {
+      expect(FRAMEWORKS[framework].exportTypeOption).toBe(expected);
+    },
+  );
+
+  test.for([
+    ["react", true],
+    ["preact", true],
+    ["solid", true],
+    ["svelte", true],
+    ["vue", false],
+    ["angular", false],
+    ["astro", true],
+    ["web-components", false],
+  ] satisfies [Framework, boolean][])(
+    "%s uses the expandProps option: %s",
+    ([framework, expected]) => {
+      expect(FRAMEWORKS[framework].expandPropsOption).toBe(expected);
+    },
+  );
 });
 
 describe("fileName", () => {
   test.for([
     ["react", true, "HouseIcon.tsx"],
     ["react", false, "HouseIcon.jsx"],
+    ["preact", true, "HouseIcon.tsx"],
+    ["preact", false, "HouseIcon.jsx"],
+    ["solid", true, "HouseIcon.tsx"],
+    ["solid", false, "HouseIcon.jsx"],
     ["svelte", true, "HouseIcon.svelte"],
     ["svelte", false, "HouseIcon.svelte"],
     ["vue", true, "HouseIcon.vue"],
